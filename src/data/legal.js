@@ -108,3 +108,21 @@ export const complaintsProcedure = {
     },
   ],
 };
+
+// consent text is a placeholder until the client sends it, the chaperone line comes from the client feedback doc
+export const importantInformation = {
+  label: "Patient information",
+  title: "Important Information",
+  subtitle: "What to know before your appointment",
+  intro: "Please take a moment to read the information below before your visit to Loughton Private GP.",
+  sections: [
+    {
+      title: "Consent",
+      paragraphs: ["[PLACEHOLDER: consent text to be provided by the client]"],
+    },
+    {
+      title: "Chaperones",
+      paragraphs: ["Should you require a chaperone, please give us at least 24 hours to arrange."],
+    },
+  ],
+};

@@ -13,7 +13,6 @@ import missionSmall from "../assets/images/mission1All devices 940 × 805 px_2.w
 import visionBig from "../assets/images/vision1All devices 1220 × 1315 px.webp";
 import visionSmall from "../assets/images/aboutus-vision-stmt.webp";
 import valuePersonalised from "../assets/images/All devices 700 × 440 px_Personalised Care.webp";
-import valueClinical from "../assets/images/All devices 700 × 440 px_Clinical Excellence.webp";
 import valueTime from "../assets/images/All devices 700 × 440 px_Time & Attention.webp";
 import valuePrevention from "../assets/images/All devices 700 × 440 px_Prevention & Longevity.webp";
 import valueAccess from "../assets/images/All devices 700 × 440 px_Accessibility & Convenience.webp";
@@ -34,7 +33,7 @@ export const aboutStory = {
   title: "Our Story",
   images: { story1, story1Mobile, story2, story2Mobile, story3, story3Mobile, story4, story5Mobile, storySmall2, storySmall3 },
   paragraphs: [
-    "Loughton Private GP was founded by three experienced local GPs united by a single belief: that outstanding healthcare starts with time. Time to listen. Time to understand. Time to build the kind of trusted, long-term relationships that make a genuine difference to your health.",
+    "Loughton Private GP was founded by three GMC registered experienced local GPs united by a single belief: that outstanding healthcare starts with time. Time to listen. Time to understand. Time to build the kind of trusted, long-term relationships that make a genuine difference to your health.",
     "After years of clinical practice within the NHS, a system we deeply respect and continue to work within, we recognised that the increasing pressures on primary care often make it difficult to deliver the thorough, personalised attention our patients deserve. Short appointment windows and long waiting times are not the fault of any individual clinician; they are the reality of a service under immense strain.",
     "We created this clinic to offer something different. New face-to-face GP consultations are 30 minutes, and selected specialist assessments are given the time they need. Patients can choose and continue with the same GP wherever possible, so every care plan is built around your life, not a standardised template.",
   ],
@@ -58,7 +57,7 @@ export const aboutValues = {
   text: "Six principles shape how we care for you, from the first conversation to every follow-up.",
   items: [
     { title: "Personalised Care", image: valuePersonalised, text: "Every patient is unique; thoughtful, tailored care built around your health goals, lifestyle, and priorities." },
-    { title: "Clinical Excellence", image: valueClinical, text: "Evidence-based medicine, delivered with integrity, professionalism, and a commitment to continual learning." },
+    { title: "Clinical Excellence", image: visionSmall, text: "Evidence-based medicine, delivered with integrity, professionalism, and a commitment to continual learning." },
     { title: "Time & Attention", image: valueTime, text: "Outstanding care cannot be rushed. Longer appointments ensure you are heard, not hurried." },
     { title: "Prevention & Longevity", image: valuePrevention, text: "Preventing disease, optimising wellbeing, and supporting long-term health, not just treating today's symptoms." },
     { title: "Accessibility & Convenience", image: valueAccess, text: "Evening and weekend appointments. Rapid access. Healthcare designed to fit around your life." },

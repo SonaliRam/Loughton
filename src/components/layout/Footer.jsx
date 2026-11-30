@@ -178,6 +178,11 @@ function Footer() {
                 Complaints Policy
               </Link>
             </li>
+            <li>
+              <Link to="/important-information" className="text-body transition-colors hover:text-ink">
+                Important Information
+              </Link>
+            </li>
           </ul>
           <p className="text-small">
             © {currentYear} Loughton Private GP. All rights reserved.

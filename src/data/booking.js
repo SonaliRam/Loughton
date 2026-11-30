@@ -1,21 +1,23 @@
+// matches the services on the website, Ear Wax Removal is removed until the client offers it again
 export const appointmentTypes = [
   "GP Consultation",
   "Preventive Health Check",
   "Blood Tests & Investigations",
-  "Women’s Health",
-  "Weight Management",
-  "Ear Wax Removal",
-  "Chronic Disease Management",
+  "Diagnostics",
   "Teleconsultation",
+  "Chronic Disease Management",
+  "Weight Management",
+  "Women’s Health",
+  "Child Health",
+  "Joint Injections",
+  "Home Visit",
   "Something else",
 ];
 
-// placeholder windows, replace with the real clinic hours
+// matches the opening hours in the footer
 export const timeSlots = [
-  "Morning (8am to 12pm)",
-  "Afternoon (12pm to 5pm)",
-  "Evening (5pm to 8pm)",
-  "Saturday clinic",
+  "Monday morning (9am to 1pm)",
+  "Tuesday to Friday afternoon (2.30pm to 6.30pm)",
 ];
 
 export const bookingBenefits = [
