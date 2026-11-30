@@ -4,12 +4,12 @@ import { gsap } from "../../lib/gsap";
 import { footerLinks, siteInfo, socialLinks } from "../../data/site";
 import { mainServices, moreServices } from "../../data/services";
 import Logo from "../ui/Logo";
-import { ChevronDownIcon, FacebookIcon, InstagramIcon, LinkedInIcon } from "../ui/Icons";
+import { ChevronDownIcon, FacebookIcon, InstagramIcon } from "../ui/Icons";
 
 const linkClass = "block py-2.5 text-body transition-colors hover:text-ink md:py-0";
 const currentYear = new Date().getFullYear();
 const footerServices = [...mainServices, ...moreServices];
-const socialIcons = { Instagram: InstagramIcon, LinkedIn: LinkedInIcon, Facebook: FacebookIcon };
+const socialIcons = { Instagram: InstagramIcon, Facebook: FacebookIcon };
 
 // on mobile the heading is a button that opens and closes the list, from tablet up the list is always shown
 function FooterColumn({ id, title, open, onToggle, className = "", children }) {

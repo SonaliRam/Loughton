@@ -39,9 +39,8 @@ export const footerLinks = [
   { label: "FAQs", to: "/faqs" },
 ];
 
-// placeholder profile links, replace with the real URLs
+// social profile links shown in the footer
 export const socialLinks = [
   { label: "Instagram", url: "https://www.instagram.com/loughtonprivategp" },
-  { label: "LinkedIn", url: "#" },
   { label: "Facebook", url: "https://www.facebook.com/profile.php?id=61596670110921" },
 ];
