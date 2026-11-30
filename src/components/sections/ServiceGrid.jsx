@@ -13,7 +13,8 @@ function ServiceGrid({ items, className = "" }) {
     <div className={className}>
       <ul
         ref={trackRef}
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] md:grid md:snap-none md:grid-cols-2 md:gap-6 md:overflow-visible xl:grid-cols-4 xl:gap-10 [&::-webkit-scrollbar]:hidden"
+        // 4 cards sit in one row on desktop, 5 or 6 cards use rows of 3
+        className={`flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] md:grid md:snap-none md:grid-cols-2 md:gap-6 md:overflow-visible ${items.length > 4 ? "xl:grid-cols-3" : "xl:grid-cols-4"} xl:gap-10 [&::-webkit-scrollbar]:hidden`}
       >
         {items.map((item) => (
           <li key={item.title} className="w-full shrink-0 snap-center md:w-auto">
