@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { gsap } from "../../lib/gsap";
 import { footerLinks, siteInfo, socialLinks } from "../../data/site";
@@ -110,6 +110,17 @@ function Footer() {
               {siteInfo.email}
             </a>
           </li>
+          <li className="mt-4 md:mt-2">
+            <p className="text-small font-medium text-ink">Opening hours</p>
+            <dl className="text-small mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+              {(siteInfo.openingHours || []).map((item) => (
+                <Fragment key={item.day}>
+                  <dt>{item.day}</dt>
+                  <dd>{item.time}</dd>
+                </Fragment>
+              ))}
+            </dl>
+          </li>
         </FooterColumn>
 
         <FooterColumn
@@ -164,7 +175,7 @@ function Footer() {
             </li>
             <li>
               <Link to="/complaints-procedure" className="text-body transition-colors hover:text-ink">
-                Complaints Procedure
+                Complaints Policy
               </Link>
             </li>
           </ul>

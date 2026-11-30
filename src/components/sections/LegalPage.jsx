@@ -20,6 +20,32 @@ function Paragraph({ text }) {
   );
 }
 
+// renders one block of a section: a paragraph, a bullet list or an outside link
+function Block({ block }) {
+  if (block.type === "list") {
+    return (
+      <ul className="mt-4 list-disc space-y-2 pl-6">
+        {block.items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    );
+  }
+
+  if (block.type === "link") {
+    return (
+      <p className="mt-4">
+        {block.label}{" "}
+        <a href={block.url} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-4 hover:text-tan">
+          {block.text}
+        </a>
+      </p>
+    );
+  }
+
+  return <Paragraph text={block.text} />;
+}
+
 function LegalPage({ content }) {
   const sectionRef = useRef(null);
   useReveal(sectionRef, "[data-reveal]", { y: 30, stagger: 0.06 });
@@ -40,17 +66,21 @@ function LegalPage({ content }) {
           </p>
         </div>
 
-        <p data-reveal className="mt-8">
-          {intro}
-        </p>
+        <div data-reveal className="mt-8">
+          {(Array.isArray(intro) ? intro : [intro]).map((text, index) => (
+            <p key={text} className={index > 0 ? "mt-4" : ""}>
+              {text}
+            </p>
+          ))}
+        </div>
 
         <div className="mt-10 xl:mt-14">
           {sections.map((section) => (
             <div key={section.title} data-reveal className="border-t border-tan/50 py-8 last:border-b">
               <h2 className="text-2xl">{section.title}</h2>
-              {section.paragraphs.map((text) => (
-                <Paragraph key={text} text={text} />
-              ))}
+              {section.content
+                ? section.content.map((block, index) => <Block key={index} block={block} />)
+                : section.paragraphs.map((text) => <Paragraph key={text} text={text} />)}
             </div>
           ))}
         </div>

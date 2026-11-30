@@ -23,7 +23,7 @@ const options = [
   {
     title: "WhatsApp",
     text: "Message us on WhatsApp for a fast, convenient way to book or ask a quick question.",
-    value: siteInfo.phone,
+    value: siteInfo.whatsapp,
     href: siteInfo.whatsappLink,
     icon: WhatsAppIcon,
   },

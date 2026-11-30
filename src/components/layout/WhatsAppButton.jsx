@@ -7,7 +7,7 @@ function WhatsAppButton() {
       href={siteInfo.whatsappLink}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Chat with us on WhatsApp (${siteInfo.phone}), opens in a new tab`}
+      aria-label={`Chat with us on WhatsApp (${siteInfo.whatsapp}), opens in a new tab`}
       className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(0,0,0,0.2)] transition-transform duration-300 hover:scale-110 focus-visible:scale-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#25D366] motion-reduce:transition-none motion-reduce:hover:scale-100 print:hidden md:bottom-[calc(1.75rem+env(safe-area-inset-bottom))] md:right-7 md:h-16 md:w-16"
     >
       {/* the official WhatsApp logo */}
