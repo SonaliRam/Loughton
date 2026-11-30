@@ -5,8 +5,9 @@ import ImagePlaceholder from "../ui/ImagePlaceholder";
 import ImageSize from "../ui/ImageSize";
 
 // service 04: image in the middle, text on either side
-function ServiceWomensHealth() {
-  const { id, number, title, pill, left, right, chips, image } = womensHealth;
+// also used for Home Visits, which follows the same layout
+function ServiceWomensHealth({ service = womensHealth }) {
+  const { id, number, title, pill, left, right, chips, image } = service;
   const sectionRef = useRef(null);
 
   useLayoutEffect(() => {

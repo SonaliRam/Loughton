@@ -4,7 +4,6 @@ import bloodTestsDesktopImage from "../assets/images/service-page-Tablet & deskt
 import womensHealthPageImage from "../assets/images/service-page-780 × 1040 px -Womens Health.webp";
 import weightManagementPageImage from "../assets/images/service-page-Weight Management1140X1425.webp";
 import teleconsultationsPageImage from "../assets/images/service-page-All devices 920 × 1150 px copy_Teleconsultations.webp";
-import earWaxRemoval from "../assets/images/service-page-920 × 1150 px copy Ear Wax Removal .webp";
 import chronicDiseaseDesktop1 from "../assets/images/service-page-Chronic Disease Management Desktop 800 × 800 px_1 (1).webp";
 import chronicDiseaseDesktop2 from "../assets/images/services-Chronic-Disease-Management-two.webp";
 import chronicDiseaseDesktop3 from "../assets/images/service-page-Chronic Disease Management Desktop 800 × 800 px_3.webp";
@@ -14,11 +13,14 @@ export const serviceTicker = [
   "GP Consultations",
   "Preventive Health Checks",
   "Blood Tests & Investigations",
-  "Women’s Health",
-  "Weight Management",
-  "Ear Wax Removal",
-  "Chronic Disease Management",
+  "Diagnostics",
   "Teleconsultations",
+  "Chronic Disease Management",
+  "Weight Management",
+  "Women’s Health",
+  "Child Health",
+  "Joint Injections",
+  "Home Visits",
 ];
 
 export const serviceSplits = [
@@ -60,7 +62,7 @@ export const serviceSplits = [
   },
   {
     id: "weight-management",
-    number: "05",
+    number: "07",
     title: "Weight Management",
     pill: "£220 package",
     paragraphs: [
@@ -107,15 +109,15 @@ export const bloodTests = {
 
 export const womensHealth = {
   id: "womens-health",
-  number: "04",
+  number: "08",
   title: "Women’s Health",
-  pill: "Specialist support",
+  pill: "Compassionate support",
   left: [
     "From menstrual health, contraception and pelvic pain to menopause and postnatal wellbeing, we offer compassionate support. Dr Rai holds the British Menopause Society Certificate in Menopause Care. Menopause assessments are 45 minutes; women’s health appointments are 30 minutes.",
     "Women’s health needs change across every stage of life, and too often those conversations get rushed or overlooked. Our appointments are designed to give these topics the time and sensitivity they deserve, whether you’re navigating contraception choices, unexplained symptoms, or the impact of hormonal change.",
   ],
   right: [
-    "Dr Rai’s specialist training in menopause care means you can expect an assessment that goes beyond a quick prescription, looking at your full symptom picture, lifestyle, and long-term wellbeing to build a plan that actually works for you.",
+    "Dr Rai’s training in menopause care means you can expect an assessment that goes beyond a quick prescription, looking at your full symptom picture, lifestyle, and long-term wellbeing to build a plan that actually works for you.",
     "We also understand that these appointments can feel deeply personal, so our approach is always unhurried, private and led by you. Whether you simply want a second opinion, a longer conversation than a routine appointment allows, or ongoing support through a particular life stage, our GPs are here to listen without judgement.",
   ],
   chips: [
@@ -126,28 +128,64 @@ export const womensHealth = {
   image: womensHealthPageImage,
 };
 
-export const earWax = {
-  id: "ear-wax-removal",
-  number: "06",
-  title: "Ear Wax Removal",
-  pill: "£70",
-  paragraphs: [
-    "We offer safe, professional ear wax removal using microsuction. The service begins with an initial consultation and ear examination to assess for wax, followed by a gentle, quick and effective procedure where appropriate.",
-    "Microsuction is widely regarded as the safest and most comfortable method of ear wax removal, using gentle suction rather than water irrigation. Your GP will first examine your ears to confirm the cause of any discomfort or hearing changes before proceeding.",
-    "If wax is present, removal is typically quick and well-tolerated, and you’ll notice the difference immediately. If microsuction isn’t appropriate on the day, your GP will explain why and advise on the best next steps for your ears.",
-    "Left untreated, wax build-up can affect hearing, cause discomfort, or even lead to recurring ear infections, so addressing it promptly and safely matters. Our microsuction approach avoids the risks associated with home syringing or ear candling, giving you a clean, controlled procedure carried out by a qualified clinician.",
-  ],
-  chips: [
-    "Initial consultation + examination",
-    "Microsuction",
-    "30-minute appointment",
-  ],
-  image: earWaxRemoval,
+// new services from the client feedback, the text and images are placeholders until the client sends their content
+// lorem ipsum placeholder text, replace with the client's content
+const lorem = [
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+  "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+  "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
+];
+const loremChips = ["Lorem ipsum dolor", "Sit amet consectetur", "Adipiscing elit"];
+
+// uses the old Ear Wax Removal layout
+export const diagnostics = {
+  id: "diagnostics",
+  number: "04",
+  title: "Diagnostics",
+  pill: "Coming soon",
+  paragraphs: lorem,
+  chips: loremChips,
+  image: "",
+};
+
+// use the GP Consultations and Preventive Health Checks layouts
+export const childHealth = {
+  id: "child-health",
+  number: "09",
+  title: "Child Health",
+  pill: "Coming soon",
+  paragraphs: lorem,
+  chips: loremChips,
+  flip: false,
+  image: "",
+};
+
+export const jointInjections = {
+  id: "joint-injections",
+  number: "10",
+  title: "Joint Injections",
+  pill: "Coming soon",
+  paragraphs: lorem,
+  chips: loremChips,
+  flip: true,
+  image: "",
+};
+
+// uses the Women’s Health layout
+export const homeVisits = {
+  id: "home-visits",
+  number: "11",
+  title: "Home Visits",
+  pill: "On request",
+  left: [lorem[0], lorem[1]],
+  right: [lorem[2], lorem[0]],
+  chips: loremChips,
+  image: "",
 };
 
 export const chronicDisease = {
   id: "chronic-disease-management",
-  number: "07",
+  number: "06",
   title: "Chronic Disease Management",
   pill: "Structured support",
   lead: "Living with a long-term condition such as diabetes, hypertension or high cholesterol requires consistent, informed support. Our GPs will work with you to develop a structured, proactive management plan, reviewing your condition regularly and adjusting your care as your needs evolve.",
@@ -180,7 +218,7 @@ export const chronicDisease = {
 
 export const teleconsultations = {
   id: "teleconsultations",
-  number: "08",
+  number: "05",
   title: "Teleconsultations",
   pill: "£90",
   paragraphs: [
