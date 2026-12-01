@@ -10,7 +10,7 @@ import childHealthImage from "../assets/images/Child Healthservice.webp";
 import jointInjectionsImage from "../assets/images/Joint Injectionsservice.webp";
 import homeVisitsImage from "../assets/images/Home Visitsservice.webp";
 
-// new services (Diagnostics, Child Health, Joint Injections, Home Visits) still show lorem ipsum text until the client content is added
+// Joint Injections has no text until the client sends its description
 // Ear Wax Removal is removed for now, the client will offer it later in the year
 export const mainServices = [
   {
@@ -30,13 +30,13 @@ export const mainServices = [
     title: "Blood Tests & Investigations",
     to: "/services#blood-tests",
     image: bloodTestsImage,
-    text: "We offer a comprehensive range of blood tests and investigations with swift turnaround times. Results are reviewed by your GP and discussed with you personally. Venepuncture is expected to be approximately £30 to £40, with blood test costs confirmed separately.",
+    text: "We offer a comprehensive range of blood tests and investigations with swift turnaround times. Results are reviewed by your GP and discussed with you personally. Venepuncture is £30, with laboratory costs for your blood tests charged separately.",
   },
   {
     title: "Diagnostics",
     to: "/services#diagnostics",
     image: diagnosticsImage,
-    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    text: "Following a consultation with one of our GPs, we can arrange private diagnostic imaging, including MRI, ultrasound and CT scans, where clinically appropriate, through Vista Health in Stratford or a private specialist consultant.",
   },
   {
     title: "Teleconsultations",
@@ -64,26 +64,26 @@ export const moreServices = [
     title: "Weight Management",
     to: "/services#weight-management",
     image: weightManagementImage,
-    price: "£220 package",
-    text: "Our doctor-led weight management service includes clinical assessment, baseline blood tests, body composition review and personalised planning. The package includes a 45-minute consultation, blood tests and a 30-minute follow-up for £220, with medication costs to be confirmed.",
+    price: "From £150",
+    text: "Our doctor-led weight management service includes clinical assessment, baseline blood tests, body composition review and personalised planning. Initial consultations start from £150, with medication costs confirmed separately.",
   },
   {
     title: "Child Health",
     to: "/services#child-health",
     image: childHealthImage,
-    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    text: "Timely, compassionate and personalised care for children aged 0–18. Same-day appointments are available, subject to availability, for fevers, coughs and infections, with longer appointments to discuss development and wellbeing.",
   },
   {
     title: "Joint Injections",
     to: "/services#joint-injections",
     image: jointInjectionsImage,
-    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    text: "",
   },
   {
     title: "Home Visits",
     to: "/services#home-visits",
     image: homeVisitsImage,
-    text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    text: "Personalised GP care in the comfort of your own home, including a full clinical assessment, examination and, where appropriate, investigations and referrals. Available on request within our local area, subject to clinician availability.",
   },
 ];
 

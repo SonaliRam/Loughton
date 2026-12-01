@@ -14,7 +14,12 @@ export const siteInfo = {
     { day: "Wednesday", time: "2.30pm – 6.30pm" },
     { day: "Thursday", time: "2.30pm – 6.30pm" },
     { day: "Friday", time: "2.30pm – 6.30pm" },
+    { day: "Saturday", time: "9am – 12.30pm" },
   ],
+  // legal details shown at the bottom of the footer
+  companyNumber: "15899630",
+  cqcNumber: "30403926881",
+  registeredAddress: "124 The Lindens, Loughton, IG10 3HU",
   address: [
     "110 High Road, Loughton, IG10 4HJ, next to Nationwide Bank,",
     "just 0.2 miles from Loughton Underground station,",

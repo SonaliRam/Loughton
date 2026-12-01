@@ -3,7 +3,7 @@ import { gsap } from "../../lib/gsap";
 import { bookingBenefits } from "../../data/booking";
 import { siteInfo } from "../../data/site";
 import useReveal from "../../hooks/useReveal";
-import BookingForm from "../ui/BookingForm";
+import BookingOptions from "../ui/BookingOptions";
 import { CheckCircleIcon } from "../ui/Icons";
 function Booking({ dark = false }) {
   const sectionRef = useRef(null);
@@ -113,7 +113,7 @@ function Booking({ dark = false }) {
           </div>
         </div>
         <div className="px-5 py-12 md:px-10 md:py-16 lg:px-12 xl:pb-[4.5rem] xl:pl-[6rem] xl:pr-[10.5rem] xl:pt-[5.5rem]">
-          <BookingForm />
+          <BookingOptions />
         </div>
       </div>
     </section>

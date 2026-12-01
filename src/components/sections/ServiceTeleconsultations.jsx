@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "../../lib/gsap";
+import BookButton from "../ui/BookButton";
 import { teleconsultations } from "../../data/servicePage";
 import ImagePlaceholder from "../ui/ImagePlaceholder";
 import ImageSize from "../ui/ImageSize";
@@ -123,6 +124,7 @@ function ServiceTeleconsultations() {
               </li>
             ))}
           </ul>
+          <BookButton booking={teleconsultations.booking} serviceTitle={teleconsultations.title} />
         </div>
 
         <div data-tele="image" className="service-image">

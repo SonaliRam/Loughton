@@ -10,6 +10,8 @@ import Contact from "./pages/Contact";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import ComplaintsProcedure from "./pages/ComplaintsProcedure";
 import ImportantInformation from "./pages/ImportantInformation";
+import CancellationPolicy from "./pages/CancellationPolicy";
+import TermsConditions from "./pages/TermsConditions";
 import NotFound from "./pages/NotFound";
 function App() {
   return (
@@ -25,6 +27,8 @@ function App() {
         <Route path="privacy-policy" element={<PrivacyPolicy />} />
         <Route path="complaints-procedure" element={<ComplaintsProcedure />} />
         <Route path="important-information" element={<ImportantInformation />} />
+        <Route path="cancellation-policy" element={<CancellationPolicy />} />
+        <Route path="terms-and-conditions" element={<TermsConditions />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

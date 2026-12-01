@@ -1,3 +1,4 @@
+import { bookingLinks } from "./booking";
 import preventiveHealthPageImage from "../assets/images/service-page-Preventive Health Checks.webp";
 import bloodTestsMobileImage from "../assets/images/service-page-Mobile 800 × 500 px Blood Tests & Investigations.webp";
 import bloodTestsDesktopImage from "../assets/images/service-page-Tablet & desktop 2560 × 1280 px Blood Tests & Investigations.webp";
@@ -13,6 +14,12 @@ import jointInjectionsPageImage from "../assets/images/JointInjectionshome.webp"
 import homeVisitsPageImage from "../assets/images/HomeVisitshomepage.webp";
 import gpConsultationsPageImage from "../assets/images/service-page-gp-consultation1140 x 1425 copy.webp";
 // every service on the Services page; the id is used for the anchor links from the home page cards
+// Semble booking links come from booking.js so they are only stored once
+const bookGp = bookingLinks.gp;
+const bookWeight = bookingLinks.weight;
+const bookMenopause = bookingLinks.menopause;
+const bookHealthCheck = bookingLinks.healthCheck;
+
 export const serviceTicker = [
   "GP Consultations",
   "Preventive Health Checks",
@@ -30,6 +37,7 @@ export const serviceTicker = [
 export const serviceSplits = [
   {
     id: "gp-consultations",
+    booking: { url: bookGp },
     number: "01",
     title: "GP Consultations",
     pill: "From £120",
@@ -48,13 +56,15 @@ export const serviceSplits = [
   },
   {
     id: "preventive-health-checks",
+    booking: { url: bookHealthCheck },
     number: "02",
     title: "Preventive Health Checks",
-    pill: "Proactive care",
+    pill: "From £360",
     paragraphs: [
       "Prevention is at the heart of how we practise medicine. Rather than waiting for symptoms to appear, our health checks are designed to catch potential issues early and build a genuine, evidence-based picture of your current health, covering everything from cardiovascular risk to lifestyle factors that affect long-term wellbeing.",
       "Your initial consultation covers a detailed history and examination, with bloods and further checks arranged as needed. At your follow-up, your GP will talk you through the results and agree a personalised plan with you, whether that’s lifestyle changes, ongoing monitoring, or referral for specialist input.",
       "We recommend these checks not just for those with existing concerns, but as a proactive step for anyone wanting genuine peace of mind about their health. Many issues, from raised cholesterol to early signs of hypertension, show no symptoms at all until they’ve progressed, which is exactly why a structured, unhurried check matters.",
+      "Our Core health check is £360 for 45 minutes, and our Well Man and Well Woman health screens are £499 for 60 minutes.",
     ],
     chips: [
       "Prevention-first approach",
@@ -66,19 +76,20 @@ export const serviceSplits = [
   },
   {
     id: "weight-management",
+    booking: { url: bookWeight },
     number: "07",
     title: "Weight Management",
-    pill: "£220 package",
+    pill: "From £150",
     paragraphs: [
-      "Our doctor-led weight management service includes clinical assessment, baseline blood tests, body composition review and personalised planning. The package includes a 45-minute consultation, blood tests and a 30-minute follow-up for £220, with medication costs to be confirmed.",
+      "Our doctor-led weight management service includes clinical assessment, baseline blood tests, body composition review and personalised planning. Initial consultations are £150 for 45 minutes, or £270 for 60 minutes including blood tests, with 20-minute follow-ups at £90. Medication costs are confirmed separately.",
       "Sustainable weight management starts with understanding what’s actually driving the numbers, not just prescribing a quick fix. Your initial consultation includes a full clinical assessment and relevant blood tests, so your plan is built on real data about your metabolic health, not guesswork.",
       "At your follow-up, your GP will review your results and agree a structured, personalised plan together, whether that involves lifestyle changes, medical treatment, or a combination of both, with ongoing support as your journey progresses.",
       "We take a whole-person approach rather than focusing on the number on the scale alone, considering factors such as sleep, stress, hormonal health and existing medical conditions that may be affecting your progress. Ongoing follow-up ensures your plan evolves with you, rather than being a one-off intervention.",
     ],
     chips: [
-      "45-minute consultation",
-      "Blood tests included",
-      "30-minute follow-up",
+      "45 or 60-minute initial consultation",
+      "Blood test option",
+      "20-minute follow-ups",
     ],
     flip: false,
     image: weightManagementPageImage,
@@ -87,6 +98,7 @@ export const serviceSplits = [
 
 export const bloodTests = {
   id: "blood-tests",
+  booking: { url: bookGp },
   number: "03",
   title: "Blood Tests & Investigations",
   pill: "Swift turnaround",
@@ -95,17 +107,17 @@ export const bloodTests = {
     "Whether you need a specific test arranged by your own GP or want a broader panel as part of a proactive check-up, we make the process quick and straightforward, with results turned around fast and no impersonal automated letters.",
   ],
   priceFrom: 30,
-  priceTo: 40,
+  priceTo: 30,
   priceText:
-    "Venepuncture is expected to be approximately £30 to £40, with blood test costs confirmed separately.",
+    "Venepuncture is £30, with laboratory costs for your blood tests charged separately. We arrange blood tests after an initial consultation, so only the tests that are right for your symptoms are done.",
   reviewText:
     "Every result is reviewed by a doctor, not just flagged as “normal” or “abnormal”, and talked through with you so you understand what it actually means for your health. Where follow-up action is needed, we’ll agree a clear next step together.",
   diagnosticsText:
-    "We can also arrange investigations beyond standard bloods, including ECGs and other diagnostics, so that most of your assessment can happen in one place without being passed between different providers. This joined-up approach means fewer delays and a doctor who has the full picture when discussing your results with you.",
+    "We can also arrange investigations beyond standard bloods, including ECGs and other diagnostics, so that most of your assessment can happen in one place without being passed between different providers. This joined-up approach means fewer delays and a doctor who has the full picture when discussing your results with you. ECGs are £50 in addition to your initial consultation.",
   chips: [
     "GP-reviewed results",
     "Fast turnaround",
-    "Venepuncture approx. £30–£40",
+    "Venepuncture £30",
   ],
   image: bloodTestsDesktopImage,
   mobileImage: bloodTestsMobileImage,
@@ -113,11 +125,12 @@ export const bloodTests = {
 
 export const womensHealth = {
   id: "womens-health",
+  booking: { url: bookMenopause },
   number: "08",
   title: "Women’s Health",
   pill: "Compassionate support",
   left: [
-    "From menstrual health, contraception and pelvic pain to menopause and postnatal wellbeing, we offer compassionate support. Dr Rai holds the British Menopause Society Certificate in Menopause Care. Menopause assessments are 45 minutes; women’s health appointments are 30 minutes.",
+    "From menstrual health, contraception and pelvic pain to menopause and postnatal wellbeing, we offer compassionate support. Dr Rai holds the British Menopause Society Certificate in Menopause Care. Menopause assessments are 45 minutes (£150), with 20-minute follow-ups (£90); women’s health appointments are 30 minutes.",
     "Women’s health needs change across every stage of life, and too often those conversations get rushed or overlooked. Our appointments are designed to give these topics the time and sensitivity they deserve, whether you’re navigating contraception choices, unexplained symptoms, or the impact of hormonal change.",
   ],
   right: [
@@ -132,45 +145,49 @@ export const womensHealth = {
   image: womensHealthPageImage,
 };
 
-// new services from the client feedback, the text and images are placeholders until the client sends their content
-// lorem ipsum placeholder text, replace with the client's content
-const lorem = [
-  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-  "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-  "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.",
-];
-const loremChips = ["Lorem ipsum dolor", "Sit amet consectetur", "Adipiscing elit"];
 
 // uses the old Ear Wax Removal layout
 export const diagnostics = {
   id: "diagnostics",
+  booking: { url: bookGp },
   number: "04",
   title: "Diagnostics",
-  pill: "Coming soon",
-  paragraphs: lorem,
-  chips: loremChips,
+  pill: "Scans & imaging",
+  paragraphs: [
+    "We understand that waiting for diagnostic scans can be worrying, particularly when NHS waiting times are lengthy. We aim to provide timely access to investigations, helping you gain clarity and reassurance about your health.",
+    "Following a consultation with one of our GPs, we can arrange referrals for private diagnostic imaging, including MRI, ultrasound and CT scans, where clinically appropriate. We can refer directly to Vista Health, with a conveniently located diagnostic centre in Stratford, or to a private specialist consultant who can arrange further investigations.",
+    "With prompt access to investigations and follow-up appointments, we aim to support you throughout your healthcare journey, from initial assessment to diagnosis and ongoing management.",
+  ],
+  chips: ["MRI, ultrasound and CT", "Vista Health, Stratford", "Referral after a GP consultation"],
   image: diagnosticsPageImage,
 };
 
 // use the GP Consultations and Preventive Health Checks layouts
 export const childHealth = {
   id: "child-health",
+  booking: { url: bookGp },
   number: "09",
   title: "Child Health",
-  pill: "Coming soon",
-  paragraphs: lorem,
-  chips: loremChips,
+  pill: "£120 · Ages 0–18",
+  paragraphs: [
+    "As parents, we understand how worrying it can be when your child is unwell. At Loughton Private GP, we offer timely, compassionate and personalised healthcare for children, giving you the reassurance and support you need.",
+    "We offer same-day appointments, subject to availability, for acute illnesses such as fevers, coughs, infections and other health concerns. We also provide routine and extended appointments, allowing you the time and space to discuss any ongoing concerns about your child's health, development and wellbeing.",
+    "Our experienced GPs can arrange further investigations, onward specialist referrals and follow-up appointments where needed. We are passionate about building trusted relationships with families and providing continuity of care as your child grows.",
+  ],
+  chips: ["30-minute appointments", "Same-day appointments where possible", "Ages 0–18"],
   flip: false,
   image: childHealthPageImage,
 };
 
+// the description is empty until the client sends the text
 export const jointInjections = {
   id: "joint-injections",
+  booking: { url: bookGp },
   number: "10",
   title: "Joint Injections",
-  pill: "Coming soon",
-  paragraphs: lorem,
-  chips: loremChips,
+  pill: "£120 + injection cost",
+  paragraphs: [],
+  chips: ["30-minute appointment", "Steroid injection cost charged separately", "Doctor-led treatment"],
   flip: true,
   image: jointInjectionsPageImage,
 };
@@ -178,17 +195,25 @@ export const jointInjections = {
 // uses the Women’s Health layout
 export const homeVisits = {
   id: "home-visits",
+  booking: { url: "/contact", label: "Enquire now" },
   number: "11",
   title: "Home Visits",
   pill: "On request",
-  left: [lorem[0], lorem[1]],
-  right: [lorem[2], lorem[0]],
-  chips: loremChips,
+  left: [
+    "We understand that attending the practice in person may not always be possible. Our private GP home visiting service allows you to receive personalised medical care in the comfort of your own home.",
+    "Our experienced GPs can carry out a comprehensive clinical assessment, physical examination and, where appropriate, arrange investigations such as blood tests, urine tests, swabs and onward specialist referrals.",
+  ],
+  right: [
+    "Home visits are available within our local catchment area within 3 miles, subject to clinician availability. Please contact us directly to discuss your needs, location and appointment timings.",
+    "Each home visit includes up to 30 minutes with an experienced GP, a comprehensive clinical assessment and physical examination, and a personalised treatment and management plan. Where needed, we also provide a private prescription (medication costs separate), onward referral letters and sample collection (investigation fees charged separately).",
+  ],
+  chips: ["Up to 30 minutes with a GP", "Within 3 miles", "Prescriptions and referrals"],
   image: homeVisitsPageImage,
 };
 
 export const chronicDisease = {
   id: "chronic-disease-management",
+  booking: { url: bookGp },
   number: "06",
   title: "Chronic Disease Management",
   pill: "Structured support",
@@ -222,6 +247,7 @@ export const chronicDisease = {
 
 export const teleconsultations = {
   id: "teleconsultations",
+  booking: { url: bookGp },
   number: "05",
   title: "Teleconsultations",
   pill: "£90",

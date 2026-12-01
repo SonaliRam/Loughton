@@ -1,57 +1,347 @@
 // placeholder text is written as [PLACEHOLDER: ...] and is highlighted on the page until the client sends the real details
+// privacy policy from the team's draft, [PLACEHOLDER] items still need the client's details
 export const privacyPolicy = {
-  label: "Legal",
-  title: "Privacy Policy",
-  subtitle: "Your privacy matters to us.",
-  intro:
-    "Loughton Private GP is committed to protecting your privacy and handling your personal data responsibly. This policy explains what information we collect, how we use it, and your rights regarding your data.",
-  sections: [
+  "label": "Legal",
+  "title": "Privacy Policy",
+  "subtitle": "Your privacy matters to us.",
+  "intro": "Last updated: [PLACEHOLDER: date]",
+  "sections": [
     {
-      title: "How We Use Your Information",
-      paragraphs: [
-        "We use your personal data to provide safe, appropriate clinical care, manage appointments and communications, process payments, and meet our legal and professional obligations as a healthcare provider. We do not use your data for marketing without your explicit consent.",
-      ],
+      "title": "Who We Are",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Loughton Private GP is operated by [PLACEHOLDER: legal company name], company number 15899630, with its registered office at 124 The Lindens, Loughton, IG10 3HU. Our clinic is at 110 High Road, Loughton, IG10 4HJ, United Kingdom."
+        },
+        {
+          "type": "paragraph",
+          "text": "At Loughton Private GP, we take the privacy and confidentiality of your information seriously. This policy explains what information we collect, why we use it, who we may share it with, how we protect it and the rights you have."
+        },
+        {
+          "type": "paragraph",
+          "text": "We handle personal information in line with the UK General Data Protection Regulation (UK GDPR), the Data Protection Act 2018, the Privacy and Electronic Communications Regulations (PECR) and the common law duty of confidentiality. We are the data controller for the information described in this policy. Our ICO registration number is [PLACEHOLDER: ICO registration number]."
+        }
+      ]
     },
     {
-      title: "Sharing Your Information",
-      paragraphs: [
-        "We will not share your personal data with third parties without your consent, except where required by law or in a medical emergency, in line with General Medical Council guidance. With your consent, we may share consultation summaries or test results with your NHS GP, or refer you to specialists and laboratories as part of your care.",
-      ],
+      "title": "Information We Collect",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "We may collect:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "your name, date of birth, sex, address, email address and telephone numbers",
+            "emergency contact details, next of kin, and parent or guardian details for children",
+            "your NHS GP's details and details of other clinicians involved in your care",
+            "appointment history, including bookings, cancellations and missed appointments",
+            "payment and billing information, and private medical insurance details where relevant",
+            "emails, messages, contact form enquiries and notes of telephone calls",
+            "website usage information collected through cookies (see \"Cookies\" below)",
+            "your marketing preferences"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "As a healthcare provider, we also collect health information. The law treats this as \"special category data\" and gives it extra protection. It includes:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "medical history, symptoms, diagnoses and examination findings",
+            "consultation notes from in-person, telephone and video appointments",
+            "medicines, allergies and prescriptions",
+            "blood test results, scans and other investigation results",
+            "information from health checks, women's health and menopause care, weight management and other services",
+            "referral letters and reports from other clinicians",
+            "other sensitive information where it is relevant to your care, such as ethnicity or religious beliefs that affect treatment"
+          ]
+        }
+      ]
     },
     {
-      title: "How We Store Your Information",
-      paragraphs: [
-        "Your data is stored securely using GDPR-compliant systems, with access limited to those directly involved in your care. [PLACEHOLDER: name of practice management/records system, e.g. Semble]",
-      ],
+      "title": "How We Collect Information",
+      "content": [
+        {
+          "type": "list",
+          "items": [
+            "directly from you, when you book, attend an appointment, call, email, message us or complete a form",
+            "through our online booking system, Semble",
+            "from your NHS GP, hospitals, specialists, laboratories or your insurer",
+            "from a parent, guardian or other person with authority to act for you",
+            "through our website, including cookies"
+          ]
+        }
+      ]
     },
     {
-      title: "Our Registration",
-      paragraphs: [
-        "Loughton Private GP is registered with the Care Quality Commission (CQC registration number: [PLACEHOLDER]) and with the Information Commissioner’s Office (ICO registration number: [PLACEHOLDER]).",
-      ],
+      "title": "How We Use Your Information",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "We use your information to:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "provide private GP consultations, including telephone and video consultations",
+            "provide child health, women's health and menopause care, preventative health checks, Well Man and Well Woman checks, weight management, home visits and joint injections",
+            "arrange blood tests, scans and investigations, and tell you the results",
+            "issue prescriptions and make referrals",
+            "keep an accurate medical record so we can provide safe, continuous care",
+            "manage appointments, confirmations and reminders",
+            "take payments, issue invoices and, at your request, deal with your insurer",
+            "reply to enquiries made through our website, by phone, by email or by WhatsApp",
+            "review and improve the quality and safety of our care",
+            "handle feedback, complaints and legal claims",
+            "meet our legal and regulatory duties, including safeguarding",
+            "send you updates and offers, only if you have agreed"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "We do not sell your personal information. We do not use your health information for marketing."
+        }
+      ]
     },
     {
-      title: "Your Rights",
-      paragraphs: [
-        "Under UK GDPR, you have the right to access, correct, or request deletion of your personal data, and to withdraw consent for data sharing at any time. To exercise these rights, please contact us directly.",
-      ],
+      "title": "Our Legal Basis for Using Your Information",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "We only use personal information where the law allows it. Depending on the situation, we rely on:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Contract: to provide the healthcare services you have asked for",
+            "Legal obligation: to meet legal and regulatory requirements, such as keeping financial records or responding to a court order",
+            "Legitimate interests: to run the clinic safely and efficiently, for example handling enquiries and auditing the quality of our care",
+            "Vital interests: to protect your life or someone else's in an emergency",
+            "Consent: for marketing messages and non-essential cookies"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For health information, we also rely on these additional conditions:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "providing health care and managing health services, carried out by or under the responsibility of health professionals who owe you a duty of confidentiality",
+            "safeguarding children and adults at risk",
+            "protecting public health, for example notifying certain infectious diseases",
+            "legal claims",
+            "your explicit consent, for example before we share information with your insurer or prepare a medical report for a third party"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Agreeing to treatment is not the same as giving consent under data protection law. We need to keep accurate medical records to care for you safely and to meet our professional and legal duties. For that reason, we do not rely on consent to keep your medical records."
+        }
+      ]
     },
     {
-      title: "Data Retention",
-      paragraphs: [
-        "We retain medical records in line with current guidance for private healthcare providers. [PLACEHOLDER: confirm retention period, typically 8–10 years for adults, longer for children]",
-      ],
+      "title": "Booking Through Semble",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Appointments can be booked online through Semble, a healthcare software platform. Semble collects the details needed to arrange your appointment, such as your name, contact details, date of birth and appointment type. [PLACEHOLDER: whether Semble is also used for medical records, payments, reminders or video consultations]"
+        }
+      ]
     },
     {
-      title: "Contact",
-      paragraphs: [
-        "If you have questions about this policy or how your data is handled, please contact our Data Protection Officer at [PLACEHOLDER: DPO name/email].",
-      ],
+      "title": "Contacting Us by Website, Phone, Email or WhatsApp",
+      "content": [
+        {
+          "type": "list",
+          "items": [
+            "Website forms: we use your details to reply to your enquiry and, if you ask, to book an appointment. Please keep health details brief.",
+            "Telephone: we may note the reason for your call.",
+            "Email: we use email to reply to enquiries and, with your agreement, to send documents or results.",
+            "WhatsApp (+44 7854 147292): if you contact us on WhatsApp, we use your number and messages to reply to you. WhatsApp is a Meta service, and Meta handles some information under its own privacy policy. Please use WhatsApp for general enquiries and appointment queries only. Do not send detailed medical information or photographs unless a clinician asks you to."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "[PLACEHOLDER: whether calls are recorded, and how WhatsApp messages are stored]"
+        }
+      ]
     },
-  ],
+    {
+      "title": "Disclosure of Your Information",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "We only share the information needed, with people who have a proper reason to receive it. This may include:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "your NHS GP: to keep your main medical record complete and your care safe. We will normally discuss this with you first.",
+            "laboratories and diagnostic services that process your tests and scans",
+            "specialists, hospitals and other services you are referred to",
+            "pharmacies, to dispense your prescriptions",
+            "your private medical insurer, with your consent",
+            "a parent, guardian, carer or attorney with the right authority",
+            "your employer, insurer or another third party asking for a medical report, only with your consent",
+            "trusted service providers who help us run the clinic, such as booking, IT, payment and website providers. They act only on our instructions and must keep your information secure."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "[PLACEHOLDER: list of service providers]"
+        },
+        {
+          "type": "paragraph",
+          "text": "In limited cases, we may share information without your consent where the law requires or allows it. Examples include safeguarding a child or vulnerable adult, an emergency, public health reporting, a court order, or a request from our regulator, the Care Quality Commission (CQC registration number 30403926881)."
+        }
+      ]
+    },
+    {
+      "title": "International Transfers",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "[PLACEHOLDER: whether any provider stores data outside the UK] If your information is transferred outside the UK, we will make sure it is protected by safeguards that meet UK data protection law."
+        }
+      ]
+    },
+    {
+      "title": "How Long We Keep Your Information",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "We keep information only for as long as we need it. Medical records are kept for longer than other information because they may be needed for your future care, to answer questions about past treatment, or to deal with legal claims. Children's records are usually kept for longer than adult records."
+        },
+        {
+          "type": "paragraph",
+          "text": "[PLACEHOLDER: retention periods for medical records, children’s records, billing records, enquiries and messages]"
+        },
+        {
+          "type": "paragraph",
+          "text": "When information is no longer needed, we delete or destroy it securely."
+        }
+      ]
+    },
+    {
+      "title": "How We Keep Your Information Secure",
+      "content": [
+        {
+          "type": "list",
+          "items": [
+            "access to patient information is limited to people who need it for their role",
+            "all clinicians and staff must keep patient information confidential"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "[PLACEHOLDER: summary of the security measures in place, e.g. encryption, multi-factor authentication, staff training]"
+        },
+        {
+          "type": "paragraph",
+          "text": "If a data breach happens that could put your rights at risk, we will report it to the Information Commissioner's Office (ICO) within 72 hours where required. If the risk to you is high, we will also tell you."
+        }
+      ]
+    },
+    {
+      "title": "Cookies",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Our website uses essential cookies so that it works properly. We will only use analytics or advertising cookies if you agree, through our cookie banner. You can change your choice at any time. [PLACEHOLDER: cookie tool, analytics provider and link to the cookie policy]"
+        }
+      ]
+    },
+    {
+      "title": "Marketing",
+      "paragraphs": [
+        "We will only send you news or offers by email, text or WhatsApp if you have agreed. You can unsubscribe at any time, and doing so will not affect your care. Appointment reminders and messages about your care are not marketing."
+      ]
+    },
+    {
+      "title": "Children",
+      "paragraphs": [
+        "We provide care for children, and a parent or guardian usually gives information on their behalf. Young people who are mature enough to understand their care may see a clinician on their own and may ask for their information to be kept confidential. A parent with parental responsibility may ask to see their child's records. We will consider that request in the child's best interests and take account of the child's views where appropriate."
+      ]
+    },
+    {
+      "title": "Links to Other Websites",
+      "paragraphs": [
+        "Our website may link to other websites, such as Semble's booking pages and Vista Health. We are not responsible for how those websites handle your information."
+      ]
+    },
+    {
+      "title": "Your Rights",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "You have the right to:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "access your information: ask for a copy of your records. We will respond within one month, or up to three months for complex requests. This is normally free of charge.",
+            "correct your information: ask us to correct inaccurate details. Where a clinical opinion is recorded, we may add a note of your view rather than change the original entry.",
+            "ask us to delete your information: this right is limited for medical records, which we usually need to keep for clinical and legal reasons. We will explain our decision.",
+            "restrict or object to certain uses of your information, including marketing at any time",
+            "data portability: receive certain information in an electronic format",
+            "withdraw consent at any time, where we rely on it"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "We may need to confirm your identity before releasing information. In rare cases, we may withhold part of a record if a health professional decides that releasing it could cause serious harm, or if it contains information about someone else."
+        }
+      ]
+    },
+    {
+      "title": "Complaints",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "If you are unhappy with how we have handled your information, please contact us first so we can try to resolve it. You also have the right to complain to the Information Commissioner's Office (ICO):"
+        },
+        {
+          "type": "link",
+          "label": "Website:",
+          "text": "ico.org.uk",
+          "url": "https://ico.org.uk"
+        },
+        {
+          "type": "paragraph",
+          "text": "Helpline: 0303 123 1113"
+        }
+      ]
+    },
+    {
+      "title": "Changes to This Policy",
+      "paragraphs": [
+        "We may update this policy from time to time. The latest version will always be on this page."
+      ]
+    },
+    {
+      "title": "Contact Us",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "For any questions about this policy or your information, please contact our Data Protection Lead:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Dr Mansimran Cheema, Loughton Private GP, 110 High Road, Loughton, IG10 4HJ",
+            "Email: enquiries@loughtonprivategp.co.uk",
+            "Telephone: 020 4568 1751"
+          ]
+        }
+      ]
+    }
+  ]
 };
 
-// a section can use "paragraphs", or "content" when it mixes paragraphs, bullet lists and links in order
 export const complaintsProcedure = {
   label: "Legal",
   title: "Complaints Policy",
@@ -125,4 +415,22 @@ export const importantInformation = {
       paragraphs: ["Should you require a chaperone, please give us at least 24 hours to arrange."],
     },
   ],
+};
+
+// empty until the client sends the content, add sections here like the other legal pages
+export const cancellationPolicy = {
+  label: "Legal",
+  title: "Cancellation Policy",
+  subtitle: "",
+  intro: [],
+  sections: [],
+};
+
+// empty until the client confirms the terms
+export const termsConditions = {
+  label: "Legal",
+  title: "Terms & Conditions",
+  subtitle: "",
+  intro: [],
+  sections: [],
 };

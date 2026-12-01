@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "../../lib/gsap";
+import BookButton from "../ui/BookButton";
 import ImagePlaceholder from "../ui/ImagePlaceholder";
 import ImageSize from "../ui/ImageSize";
 
@@ -105,6 +106,7 @@ function ServiceSquare({ service, flip = false }) {
               </li>
             ))}
           </ul>
+          <BookButton booking={service.booking} serviceTitle={service.title} />
         </div>
 
         <div

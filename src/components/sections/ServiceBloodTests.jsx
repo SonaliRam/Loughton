@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "../../lib/gsap";
+import BookButton from "../ui/BookButton";
 import { bloodTests } from "../../data/servicePage";
 import ImageSize from "../ui/ImageSize";
 
@@ -123,7 +124,7 @@ function ServiceBloodTests() {
         ease: "none",
         onUpdate: () => {
           fromRef.current.textContent = Math.round(priceFrom * proxy.value);
-          toRef.current.textContent = Math.round(priceTo * proxy.value);
+          if (toRef.current) toRef.current.textContent = Math.round(priceTo * proxy.value);
         },
         scrollTrigger: { trigger: "[data-blood='stats']", start: "top 92%", end: "top 62%", scrub: true },
       });
@@ -209,9 +210,15 @@ function ServiceBloodTests() {
             <p
               data-blood="fade"
               className="font-heading text-5xl leading-none text-ink xl:text-6xl"
-              aria-label={`£${priceFrom} to £${priceTo}`}
+              aria-label={priceFrom === priceTo ? `£${priceFrom}` : `£${priceFrom} to £${priceTo}`}
             >
-              £<span ref={fromRef}>{priceFrom}</span>–<span ref={toRef}>{priceTo}</span>
+              {/* a single price shows one number, a range shows both */}
+              £<span ref={fromRef}>{priceFrom}</span>
+              {priceFrom !== priceTo && (
+                <>
+                  –<span ref={toRef}>{priceTo}</span>
+                </>
+              )}
             </p>
             <p data-blood="fade" className="mt-3 text-muted">
               {priceText}
@@ -255,6 +262,7 @@ function ServiceBloodTests() {
             </li>
           ))}
         </ul>
+          <BookButton booking={bloodTests.booking} serviceTitle={bloodTests.title} />
       </div>
     </section>
   );

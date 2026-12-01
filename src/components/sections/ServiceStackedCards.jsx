@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "../../lib/gsap";
+import BookButton from "../ui/BookButton";
 import { chronicDisease } from "../../data/servicePage";
 import ImageSize from "../ui/ImageSize";
 
@@ -130,6 +131,7 @@ function ServiceStackedCards() {
               </li>
             ))}
           </ul>
+          <BookButton booking={chronicDisease.booking} serviceTitle={chronicDisease.title} />
         </div>
 
         <div className="relative -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:-mx-10 md:px-10 lg:mx-0 lg:block lg:overflow-visible lg:px-0 lg:pb-0 lg:order-1">

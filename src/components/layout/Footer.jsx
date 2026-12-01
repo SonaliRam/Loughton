@@ -39,6 +39,15 @@ function FooterColumn({ id, title, open, onToggle, className = "", children }) {
   );
 }
 
+// legal pages linked at the very bottom of the footer
+const legalLinks = [
+  { label: "Privacy Policy", to: "/privacy-policy" },
+  { label: "Complaints Policy", to: "/complaints-procedure" },
+  { label: "Important Information", to: "/important-information" },
+  { label: "Cancellation Policy", to: "/cancellation-policy" },
+  { label: "Terms & Conditions", to: "/terms-and-conditions" },
+];
+
 function Footer() {
   const footerRef = useRef(null);
   const [openColumn, setOpenColumn] = useState(null);
@@ -165,28 +174,32 @@ function Footer() {
         </ul>
       </div>
 
+      {/* bottom bar: legal links on top, then copyright and company details; extra space on mobile so the WhatsApp button never covers the text */}
       <div className="border-t border-cream">
-        <div className="page-width-small flex flex-col gap-3 py-6 md:flex-row-reverse md:items-center md:justify-between">
-          <ul className="text-small flex flex-wrap gap-x-6 gap-y-2">
-            <li>
-              <Link to="/privacy-policy" className="text-body transition-colors hover:text-ink">
-                Privacy Policy
-              </Link>
-            </li>
-            <li>
-              <Link to="/complaints-procedure" className="text-body transition-colors hover:text-ink">
-                Complaints Policy
-              </Link>
-            </li>
-            <li>
-              <Link to="/important-information" className="text-body transition-colors hover:text-ink">
-                Important Information
-              </Link>
-            </li>
+        <div className="page-width-small pb-28 pt-6 md:pb-8">
+          <ul className="text-small grid grid-cols-2 gap-x-6 gap-y-3 md:flex md:flex-wrap md:gap-x-8">
+            {legalLinks.map((link) => (
+              <li key={link.to}>
+                <Link to={link.to} className="text-body transition-colors hover:text-ink">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
           </ul>
-          <p className="text-small">
-            © {currentYear} Loughton Private GP. All rights reserved.
-          </p>
+
+          <div className="mt-6 flex flex-col gap-4 border-t border-cream pt-6 md:flex-row md:items-start md:justify-between md:gap-10">
+            <p className="text-small">
+              © {currentYear} Loughton Private GP. <br className="md:hidden" />
+              All rights reserved.
+            </p>
+            <div className="text-small text-muted md:text-right">
+              <p>
+                Company No. {siteInfo.companyNumber} <span className="hidden md:inline">·</span>
+                <br className="md:hidden" /> CQC Reg. No. {siteInfo.cqcNumber}
+              </p>
+              <p className="mt-1">Registered address: {siteInfo.registeredAddress}</p>
+            </div>
+          </div>
         </div>
       </div>
     </footer>
