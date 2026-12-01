@@ -4,7 +4,6 @@ import { contactIntro } from "../../data/contact";
 import { siteInfo } from "../../data/site";
 import useReveal from "../../hooks/useReveal";
 import { CalendarIcon, MailIcon, PhoneIcon, WhatsAppIcon } from "../ui/Icons";
-
 const options = [
   {
     title: "Book Online",
@@ -35,10 +34,8 @@ const options = [
     icon: MailIcon,
   },
 ];
-
 const cardClass =
   "group flex h-full flex-col rounded-box border border-tan/50 bg-white p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-tan hover:shadow-[0_18px_40px_-22px_rgba(35,30,27,0.35)] md:p-7";
-
 function OptionCard({ title, text, value, icon: Icon }) {
   return (
     <>
@@ -53,11 +50,9 @@ function OptionCard({ title, text, value, icon: Icon }) {
     </>
   );
 }
-
 function ContactOptions() {
   const sectionRef = useRef(null);
   useReveal(sectionRef, "[data-reveal]", { y: 30, stagger: 0.08 });
-
   return (
     <section
       ref={sectionRef}
@@ -75,7 +70,6 @@ function ContactOptions() {
           {contactIntro.text}
         </p>
       </div>
-
       <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:mt-14 xl:grid-cols-4 xl:gap-6">
         {options.map((option) => (
           <li key={option.title} data-reveal>
@@ -94,5 +88,4 @@ function ContactOptions() {
     </section>
   );
 }
-
 export default ContactOptions;

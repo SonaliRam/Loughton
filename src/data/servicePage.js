@@ -7,6 +7,10 @@ import teleconsultationsPageImage from "../assets/images/service-page-All device
 import chronicDiseaseDesktop1 from "../assets/images/service-page-Chronic Disease Management Desktop 800 × 800 px_1 (1).webp";
 import chronicDiseaseDesktop2 from "../assets/images/services-Chronic-Disease-Management-two.webp";
 import chronicDiseaseDesktop3 from "../assets/images/service-page-Chronic Disease Management Desktop 800 × 800 px_3.webp";
+import diagnosticsPageImage from "../assets/images/Diagnosticshome.webp";
+import childHealthPageImage from "../assets/images/ChildHealthhome.webp";
+import jointInjectionsPageImage from "../assets/images/JointInjectionshome.webp";
+import homeVisitsPageImage from "../assets/images/HomeVisitshomepage.webp";
 import gpConsultationsPageImage from "../assets/images/service-page-gp-consultation1140 x 1425 copy.webp";
 // every service on the Services page; the id is used for the anchor links from the home page cards
 export const serviceTicker = [
@@ -145,7 +149,7 @@ export const diagnostics = {
   pill: "Coming soon",
   paragraphs: lorem,
   chips: loremChips,
-  image: "",
+  image: diagnosticsPageImage,
 };
 
 // use the GP Consultations and Preventive Health Checks layouts
@@ -157,7 +161,7 @@ export const childHealth = {
   paragraphs: lorem,
   chips: loremChips,
   flip: false,
-  image: "",
+  image: childHealthPageImage,
 };
 
 export const jointInjections = {
@@ -168,7 +172,7 @@ export const jointInjections = {
   paragraphs: lorem,
   chips: loremChips,
   flip: true,
-  image: "",
+  image: jointInjectionsPageImage,
 };
 
 // uses the Women’s Health layout
@@ -180,7 +184,7 @@ export const homeVisits = {
   left: [lorem[0], lorem[1]],
   right: [lorem[2], lorem[0]],
   chips: loremChips,
-  image: "",
+  image: homeVisitsPageImage,
 };
 
 export const chronicDisease = {

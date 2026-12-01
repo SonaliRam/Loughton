@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "../../lib/gsap";
 import Button from "../ui/Button";
-import heroImage from "../../assets/images/homepage-desktop-banner.webp";
-import heroMobileImage from "../../assets/images/home-page-mobile-banner.webp";
+import heroImage from "../../assets/images/home-page-desktop-banner.webp";
+import heroMobileImage from "../../assets/images/homepage-mob-banner.webp";
 
 function Hero() {
   const sectionRef = useRef(null);
@@ -45,15 +45,20 @@ function Hero() {
         aria-hidden="true"
         className="absolute inset-0 -z-10 max-md:bg-linear-to-b max-md:from-transparent max-md:from-15% max-md:via-cream/85 max-md:via-45% max-md:to-cream"
       />
+      {/* on tablet and desktop a soft dark shade from the left keeps the white text readable over the light photo */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 hidden bg-linear-to-r from-black/55 via-black/25 via-45% to-transparent to-75% md:block"
+      />
 
       <div className="page-width-small pt-[60vw] pb-14 sm:pt-[45vw] md:py-20 md:max-lg:m-0 md:max-lg:w-[66%] lg:m-0 lg:w-[55%]">
-        <h1 id="hero-heading" data-hero="heading" className="max-w-[40rem]">
+        <h1 id="hero-heading" data-hero="heading" className="max-w-[40rem] md:!text-white">
           Healthcare <br className="hidden md:inline" />
           that finally has <br className="hidden md:inline" />
           time for you.
         </h1>
 
-        <p data-hero="text" className="text-lead mt-5 text-body xl:max-w-[55rem] min-[1920px]:max-w-[45rem] md:mt-6">
+        <p data-hero="text" className="text-lead mt-5 text-body md:!text-white xl:max-w-[55rem] min-[1920px]:max-w-[45rem] md:mt-6">
           Premium, unhurried general practice in the heart of Loughton. Rapid access
           appointments. 30-minute new GP consultations. Doctors who truly listen.
         </p>
@@ -71,7 +76,7 @@ function Hero() {
             to="/booking"
             variant="outline"
             size="lg"
-            className="w-full sm:w-auto max-md:border-ink max-md:before:bg-ink"
+            className="w-full sm:w-auto max-md:border-ink max-md:before:bg-ink md:border-white md:text-white md:before:bg-white md:hover:text-ink md:focus-visible:text-ink"
             data-hero="cta"
           >
             Book Appointment

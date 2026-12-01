@@ -1,10 +1,8 @@
 import { useRef, useState } from "react";
 import { faqCategories, faqs } from "../../data/faqs";
 import useReveal from "../../hooks/useReveal";
-
 function FaqItem({ item, id }) {
   const [open, setOpen] = useState(false);
-
   return (
     <article>
       <h3 className="font-body">
@@ -37,7 +35,6 @@ function FaqItem({ item, id }) {
           </span>
         </button>
       </h3>
-
       <div
         id={`${id}-answer`}
         role="region"
@@ -53,24 +50,29 @@ function FaqItem({ item, id }) {
     </article>
   );
 }
-
 function FaqList() {
   const sectionRef = useRef(null);
   const [category, setCategory] = useState("all");
   useReveal(sectionRef, "[data-reveal]", { y: 30, stagger: 0.08 });
-
-  const visible = category === "all" ? faqs : faqs.filter((item) => item.category === category);
+  const visible =
+    category === "all"
+      ? faqs
+      : faqs.filter((item) => item.category === category);
   const tabs = [{ id: "all", label: "All" }, ...faqCategories];
-
   return (
-    <section ref={sectionRef} aria-labelledby="faq-heading" className="page-width-small section-space">
+    <section
+      ref={sectionRef}
+      aria-labelledby="faq-heading"
+      className="page-width-small section-space"
+    >
       <div className="text-center">
         <h1 id="faq-heading" data-reveal className="mt-4">
           Frequently Asked Questions
         </h1>
-
-        {/* mobile: one dropdown instead of the buttons */}
-        <div data-reveal className="relative mx-auto mt-8 max-w-[24rem] text-left md:hidden">
+        <div
+          data-reveal
+          className="relative mx-auto mt-8 max-w-[24rem] text-left md:hidden"
+        >
           <label htmlFor="faq-category" className="sr-only">
             Question categories
           </label>
@@ -99,7 +101,6 @@ function FaqList() {
             <path d="m6 9 6 6 6-6" />
           </svg>
         </div>
-
         <div
           data-reveal
           role="group"
@@ -113,7 +114,9 @@ function FaqList() {
               aria-pressed={category === tab.id}
               onClick={() => setCategory(tab.id)}
               className={`text-ui rounded-box border border-tan px-5 py-2 transition-colors duration-300 ${
-                category === tab.id ? "bg-tan !text-white" : "text-muted hover:bg-cream"
+                category === tab.id
+                  ? "bg-tan !text-white"
+                  : "text-muted hover:bg-cream"
               }`}
             >
               {tab.label}
@@ -121,10 +124,13 @@ function FaqList() {
           ))}
         </div>
       </div>
-
       <div className="mx-auto mt-10 max-w-[52rem] xl:mt-14">
         {visible.map((item) => (
-          <div key={item.question} data-reveal className="border-t border-tan/50 last:border-b">
+          <div
+            key={item.question}
+            data-reveal
+            className="border-t border-tan/50 last:border-b"
+          >
             <FaqItem item={item} id={`faq-${faqs.indexOf(item)}`} />
           </div>
         ))}
@@ -132,5 +138,4 @@ function FaqList() {
     </section>
   );
 }
-
 export default FaqList;

@@ -1,12 +1,16 @@
 import bloodTestsImage from "../assets/images/Blood Tests & Investigations.webp";
 import chronicDiseaseImage from "../assets/images/Chronic Disease Management.webp";
-import gpConsultationImage from "../assets/images/GP Consultations.webp";
+import gpConsultationImage from "../assets/images/GPConsultations920x400.webp";
 import preventiveHealthImage from "../assets/images/Preventive Health Checks.webp";
 import teleconsultationImage from "../assets/images/Teleconsultations.webp";
 import weightManagementImage from "../assets/images/Weight-Management.webp";
 import womensHealthImage from "../assets/images/Women’s Health.webp";
+import diagnosticsImage from "../assets/images/Diagnosticsservice.webp";
+import childHealthImage from "../assets/images/Child Healthservice.webp";
+import jointInjectionsImage from "../assets/images/Joint Injectionsservice.webp";
+import homeVisitsImage from "../assets/images/Home Visitsservice.webp";
 
-// new services (Diagnostics, Child Health, Joint Injections, Home Visits) show lorem ipsum text and an image size label until the client sends their content
+// new services (Diagnostics, Child Health, Joint Injections, Home Visits) still show lorem ipsum text until the client content is added
 // Ear Wax Removal is removed for now, the client will offer it later in the year
 export const mainServices = [
   {
@@ -31,7 +35,7 @@ export const mainServices = [
   {
     title: "Diagnostics",
     to: "/services#diagnostics",
-    image: "",
+    image: diagnosticsImage,
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
   },
   {
@@ -66,19 +70,19 @@ export const moreServices = [
   {
     title: "Child Health",
     to: "/services#child-health",
-    image: "",
+    image: childHealthImage,
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
   },
   {
     title: "Joint Injections",
     to: "/services#joint-injections",
-    image: "",
+    image: jointInjectionsImage,
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
   },
   {
     title: "Home Visits",
     to: "/services#home-visits",
-    image: "",
+    image: homeVisitsImage,
     text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
   },
 ];
