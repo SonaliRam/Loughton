@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 // official CQC rating widget from the clinic's CQC provider portal
 const widgetSrc =
-  "https://www.cqc.org.uk/sites/all/modules/custom/cqc_widget/widget.js?data-id=1-16524514922&data-host=https://www.cqc.org.uk&type=location";
+  "https://www.cqc.org.uk/sites/all/modules/custom/cqc_widget/widget.js?data-id=1-30034020671&data-host=https://www.cqc.org.uk&type=location";
 
 function CqcWidget({ className = "" }) {
   const containerRef = useRef(null);

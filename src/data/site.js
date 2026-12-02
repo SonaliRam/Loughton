@@ -18,7 +18,9 @@ export const siteInfo = {
   ],
   // legal details shown at the bottom of the footer
   companyNumber: "15899630",
-  cqcNumber: "30403926881",
+  // CQC location ID, checked on the CQC website
+  cqcNumber: "1-30034020671",
+  cqcUrl: "https://www.cqc.org.uk/location/1-30034020671",
   registeredAddress: "124 The Lindens, Loughton, IG10 3HU",
   address: [
     "110 High Road, Loughton, IG10 4HJ, next to Nationwide Bank,",

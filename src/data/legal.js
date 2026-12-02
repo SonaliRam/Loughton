@@ -205,7 +205,7 @@ export const privacyPolicy = {
       "content": [
         {
           "type": "paragraph",
-          "text": "[PLACEHOLDER: whether any provider stores data outside the UK] If your information is transferred outside the UK, we will make sure it is protected by safeguards that meet UK data protection law."
+          "text": "Our clinical system, Semble, stores patient information in the UK and the European Union (Ireland). Some of its service providers may process limited information outside the UK, for example to send emails or to run video consultations. Our website is hosted by Vercel Inc., which may process limited technical data, such as IP addresses and server logs, on servers outside the UK, including in the United States. Where your information is transferred outside the UK, we make sure appropriate safeguards are in place, such as UK adequacy regulations, the UK International Data Transfer Addendum or Standard Contractual Clauses, so that it remains protected to UK data protection standards."
         }
       ]
     },
@@ -238,7 +238,7 @@ export const privacyPolicy = {
         },
         {
           "type": "paragraph",
-          "text": "[PLACEHOLDER: summary of the security measures in place, e.g. encryption, multi-factor authentication, staff training]"
+          "text": "Our website is served over a secure, encrypted connection (HTTPS) and does not store patient records or payment details. Appointments and clinical information are handled through Semble, a secure clinical system designed for healthcare providers. We use appropriate technical and organisational measures to protect your information from loss, misuse and unauthorised access."
         },
         {
           "type": "paragraph",
@@ -251,7 +251,11 @@ export const privacyPolicy = {
       "content": [
         {
           "type": "paragraph",
-          "text": "Our website uses essential cookies so that it works properly. We will only use analytics or advertising cookies if you agree, through our cookie banner. You can change your choice at any time. [PLACEHOLDER: cookie tool, analytics provider and link to the cookie policy]"
+          "text": "We do not use analytics or advertising cookies on our website. Some pages include content from third-party services, such as Google Maps and Doctify reviews, which may set their own cookies when you view them. These cookies are controlled by those providers, and you can manage or block them through your browser settings. Please see the providers' own privacy and cookie policies for more information."
+        },
+        {
+          "type": "paragraph",
+          "text": "We do not currently use advertising or remarketing tools on our website. If this changes, we will update this policy."
         }
       ]
     },

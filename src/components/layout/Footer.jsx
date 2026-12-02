@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { gsap } from "../../lib/gsap";
 import { footerLinks, siteInfo, socialLinks } from "../../data/site";
 import { mainServices, moreServices } from "../../data/services";
-import CqcWidget from "../ui/CqcWidget";
 import Logo from "../ui/Logo";
 import { ChevronDownIcon, FacebookIcon, InstagramIcon } from "../ui/Icons";
 
@@ -85,7 +84,16 @@ function Footer() {
           <address className="text-small mt-6 max-w-[26.25rem] not-italic">
             {siteInfo.address.join(" ")}
           </address>
-          <CqcWidget className="mt-6" />
+          <a
+            href={siteInfo.cqcUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-small mt-5 inline-flex items-center gap-2 rounded-full border border-cream px-4 py-2 text-body transition-colors hover:text-ink"
+          >
+            Registered with the Care Quality Commission
+            <span aria-hidden="true">→</span>
+            <span className="sr-only">(view our CQC profile, opens in a new tab)</span>
+          </a>
         </div>
 
         <FooterColumn

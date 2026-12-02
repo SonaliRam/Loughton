@@ -1,3 +1,4 @@
+import AboutCqc from "../components/sections/AboutCqc";
 import AboutStatement from "../components/sections/AboutStatement";
 import AboutStory from "../components/sections/AboutStory";
 import AboutValues from "../components/sections/AboutValues";
@@ -24,6 +25,7 @@ function About() {
         }}
       />
       <AboutValues />
+      <AboutCqc />
       <ServiceCta />
     </>
   );
