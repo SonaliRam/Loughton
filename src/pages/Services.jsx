@@ -4,7 +4,6 @@ import ServiceSplit from "../components/sections/ServiceSplit";
 import ServiceBloodTests from "../components/sections/ServiceBloodTests";
 import ServiceWomensHealth from "../components/sections/ServiceWomensHealth";
 import ServiceSquare from "../components/sections/ServiceSquare";
-import ServiceStackedCards from "../components/sections/ServiceStackedCards";
 import ServiceTeleconsultations from "../components/sections/ServiceTeleconsultations";
 import ServiceCta from "../components/sections/ServiceCta";
 import { childHealth, diagnostics, homeVisits, jointInjections, serviceSplits } from "../data/servicePage";
@@ -22,7 +21,6 @@ function Services() {
       <ServiceBloodTests />
       <ServiceSquare service={diagnostics} />
       <ServiceTeleconsultations />
-      <ServiceStackedCards />
       <ServiceSplit service={getSplit("weight-management")} />
       <ServiceWomensHealth />
       <ServiceSplit service={childHealth} />

@@ -1,5 +1,4 @@
 import bloodTestsImage from "../assets/images/Blood Tests & Investigations.webp";
-import chronicDiseaseImage from "../assets/images/Chronic Disease Management.webp";
 import gpConsultationImage from "../assets/images/GPConsultations920x400.webp";
 import preventiveHealthImage from "../assets/images/Preventive Health Checks.webp";
 import teleconsultationImage from "../assets/images/Teleconsultations.webp";
@@ -10,7 +9,6 @@ import childHealthImage from "../assets/images/Child Healthservice.webp";
 import jointInjectionsImage from "../assets/images/Joint Injectionsservice.webp";
 import homeVisitsImage from "../assets/images/Home Visitsservice.webp";
 
-// Joint Injections has no text until the client sends its description
 // Ear Wax Removal is removed for now, the client will offer it later in the year
 export const mainServices = [
   {
@@ -36,7 +34,7 @@ export const mainServices = [
     title: "Diagnostics",
     to: "/services#diagnostics",
     image: diagnosticsImage,
-    text: "Following a consultation with one of our GPs, we can arrange private diagnostic imaging, including MRI, ultrasound and CT scans, where clinically appropriate, through Vista Health in Stratford or a private specialist consultant.",
+    text: "Following a GP consultation, we can arrange private diagnostic imaging, including MRI, CT, ultrasound and X-ray, through our referral pathway with Vista Health, with prompt access to appointments and results.",
   },
   {
     title: "Teleconsultations",
@@ -48,12 +46,6 @@ export const mainServices = [
 ];
 
 export const moreServices = [
-  {
-    title: "Chronic Disease Management",
-    to: "/services#chronic-disease-management",
-    image: chronicDiseaseImage,
-    text: "Living with a long-term condition such as diabetes, hypertension or high cholesterol requires consistent, informed support. Our GPs will work with you to develop a structured, proactive management plan, reviewing your condition regularly and adjusting your care as your needs evolve.",
-  },
   {
     title: "Women’s Health",
     to: "/services#womens-health",
@@ -77,13 +69,13 @@ export const moreServices = [
     title: "Joint Injections",
     to: "/services#joint-injections",
     image: jointInjectionsImage,
-    text: "",
+    text: "GP-led corticosteroid injections, provided by Dr Mansimran Cheema, to help reduce joint pain, swelling and stiffness and improve mobility. An initial GP consultation is required to assess whether an injection is right for you.",
   },
   {
     title: "Home Visits",
     to: "/services#home-visits",
     image: homeVisitsImage,
-    text: "Personalised GP care in the comfort of your own home, including a full clinical assessment, examination and, where appropriate, investigations and referrals. Available on request within our local area, subject to clinician availability.",
+    text: "Personalised GP care in the comfort of your own home, within a 3-mile radius of our practice. Our GP can carry out a full assessment and, where appropriate, arrange tests, prescriptions and referrals. Home visits start from £295.",
   },
 ];
 

@@ -5,9 +5,6 @@ import bloodTestsDesktopImage from "../assets/images/service-page-Tablet & deskt
 import womensHealthPageImage from "../assets/images/service-page-780 × 1040 px -Womens Health.webp";
 import weightManagementPageImage from "../assets/images/service-page-Weight Management1140X1425.webp";
 import teleconsultationsPageImage from "../assets/images/service-page-All devices 920 × 1150 px copy_Teleconsultations.webp";
-import chronicDiseaseDesktop1 from "../assets/images/service-page-Chronic Disease Management Desktop 800 × 800 px_1 (1).webp";
-import chronicDiseaseDesktop2 from "../assets/images/services-Chronic-Disease-Management-two.webp";
-import chronicDiseaseDesktop3 from "../assets/images/service-page-Chronic Disease Management Desktop 800 × 800 px_3.webp";
 import diagnosticsPageImage from "../assets/images/Diagnosticshome.webp";
 import childHealthPageImage from "../assets/images/ChildHealthhome.webp";
 import jointInjectionsPageImage from "../assets/images/JointInjectionshome.webp";
@@ -26,7 +23,6 @@ export const serviceTicker = [
   "Blood Tests & Investigations",
   "Diagnostics",
   "Teleconsultations",
-  "Chronic Disease Management",
   "Weight Management",
   "Women’s Health",
   "Child Health",
@@ -77,7 +73,7 @@ export const serviceSplits = [
   {
     id: "weight-management",
     booking: { url: bookWeight },
-    number: "07",
+    number: "06",
     title: "Weight Management",
     pill: "From £150",
     paragraphs: [
@@ -126,7 +122,7 @@ export const bloodTests = {
 export const womensHealth = {
   id: "womens-health",
   booking: { url: bookMenopause },
-  number: "08",
+  number: "07",
   title: "Women’s Health",
   pill: "Compassionate support",
   left: [
@@ -149,16 +145,18 @@ export const womensHealth = {
 // uses the old Ear Wax Removal layout
 export const diagnostics = {
   id: "diagnostics",
-  booking: { url: bookGp },
+  booking: { url: bookGp, label: "Book a GP consultation" },
   number: "04",
-  title: "Diagnostics",
+  title: "Private Scans & Diagnostic Imaging",
   pill: "Scans & imaging",
   paragraphs: [
-    "We understand that waiting for diagnostic scans can be worrying, particularly when NHS waiting times are lengthy. We aim to provide timely access to investigations, helping you gain clarity and reassurance about your health.",
-    "Following a consultation with one of our GPs, we can arrange referrals for private diagnostic imaging, including MRI, ultrasound and CT scans, where clinically appropriate. We can refer directly to Vista Health, with a conveniently located diagnostic centre in Stratford, or to a private specialist consultant who can arrange further investigations.",
-    "With prompt access to investigations and follow-up appointments, we aim to support you throughout your healthcare journey, from initial assessment to diagnosis and ongoing management.",
+    "At Loughton Private GP, we understand that waiting for diagnostic investigations can be a source of worry and uncertainty. We aim to provide timely access to private diagnostic imaging, helping you receive the answers you need without unnecessary delays.",
+    "Through our referral pathway with Vista Health, an independent diagnostic imaging provider, we can arrange access to a range of investigations, including MRI, CT, ultrasound and X-ray, where clinically appropriate.",
+    "An initial GP consultation is required to assess your symptoms, review your medical history and determine which investigations are most appropriate for you. Our GP will then arrange a referral, with prompt access to appointments and a rapid turnaround of results, subject to availability.",
+    "Once your results are received, we can review the findings with you, discuss the next steps and arrange any further treatment or specialist referrals as required. Our aim is to provide a seamless journey from initial assessment through to diagnosis and ongoing care, giving you clarity and peace of mind.",
+    "Pricing: diagnostic imaging and any subsequent GP follow-up consultations are charged separately from your initial GP consultation. Imaging costs will vary depending on the type of investigation required.",
   ],
-  chips: ["MRI, ultrasound and CT", "Vista Health, Stratford", "Referral after a GP consultation"],
+  chips: ["MRI, CT, ultrasound and X-ray", "Referral through Vista Health", "Imaging costs vary by scan"],
   image: diagnosticsPageImage,
 };
 
@@ -166,7 +164,7 @@ export const diagnostics = {
 export const childHealth = {
   id: "child-health",
   booking: { url: bookGp },
-  number: "09",
+  number: "08",
   title: "Child Health",
   pill: "£120 · Ages 0–18",
   paragraphs: [
@@ -183,11 +181,17 @@ export const childHealth = {
 export const jointInjections = {
   id: "joint-injections",
   booking: { url: bookGp },
-  number: "10",
+  number: "09",
   title: "Joint Injections",
   pill: "£120 + injection cost",
-  paragraphs: [],
-  chips: ["30-minute appointment", "Steroid injection cost charged separately", "Doctor-led treatment"],
+  paragraphs: [
+    "Helping you move more freely and live more comfortably. We understand how joint pain and stiffness can impact your everyday life, from carrying out simple daily activities to exercising and maintaining your independence. Our GP-led joint injection service offers a personalised, evidence-based approach to managing pain and improving mobility.",
+    "Corticosteroid injections, sometimes referred to as steroid injections, involve administering an anti-inflammatory medication directly into an affected joint or surrounding soft tissue. By targeting the area of inflammation, injections can help reduce pain, swelling and stiffness. They can be particularly beneficial when symptoms have not improved with other treatments, such as pain relief, activity modification or physiotherapy.",
+    "Benefits can include a reduction in joint pain and inflammation, improved mobility and range of movement, greater comfort during everyday activities, support with physiotherapy and rehabilitation, and reduced reliance on oral pain relief in some patients.",
+    "Our joint injection service is provided by Dr Mansimran Cheema. An initial GP consultation is required to explore the underlying cause of your symptoms, review your medical history and carry out a detailed physical examination. Further investigations, such as an X-ray or ultrasound scan, may be recommended to help establish a diagnosis and guide treatment.",
+    "If a joint injection is clinically appropriate, we will discuss the expected benefits, potential risks and alternative treatment options with you. Depending on the outcome of your assessment, the injection may be performed during the same appointment or arranged for a later date.",
+  ],
+  chips: ["Provided by Dr Mansimran Cheema", "Initial GP consultation required", "Steroid injection cost charged separately"],
   flip: true,
   image: jointInjectionsPageImage,
 };
@@ -196,53 +200,19 @@ export const jointInjections = {
 export const homeVisits = {
   id: "home-visits",
   booking: { url: "/contact", label: "Enquire now" },
-  number: "11",
+  number: "10",
   title: "Home Visits",
-  pill: "On request",
+  pill: "From £295",
   left: [
-    "We understand that attending the practice in person may not always be possible. Our private GP home visiting service allows you to receive personalised medical care in the comfort of your own home.",
-    "Our experienced GPs can carry out a comprehensive clinical assessment, physical examination and, where appropriate, arrange investigations such as blood tests, urine tests, swabs and onward specialist referrals.",
+    "At Loughton Private GP, we understand that attending the practice in person may not always be possible. Our home visit service allows you to receive high-quality, personalised medical care in the comfort of your own home.",
+    "We offer home visits within a 3-mile radius of our practice, subject to clinical suitability and GP availability.",
   ],
   right: [
-    "Home visits are available within our local catchment area within 3 miles, subject to clinician availability. Please contact us directly to discuss your needs, location and appointment timings.",
-    "Each home visit includes up to 30 minutes with an experienced GP, a comprehensive clinical assessment and physical examination, and a personalised treatment and management plan. Where needed, we also provide a private prescription (medication costs separate), onward referral letters and sample collection (investigation fees charged separately).",
+    "During your visit, our GP can carry out a comprehensive clinical assessment, physical examination and, where appropriate, arrange blood tests, urine tests, swabs, prescriptions and onward specialist referrals.",
+    "Home visits are available from £295. Please contact us directly to discuss your requirements, location and appointment availability. Please note that our home visit service is not an emergency service. In a medical emergency, please call 999.",
   ],
-  chips: ["Up to 30 minutes with a GP", "Within 3 miles", "Prescriptions and referrals"],
+  chips: ["Within 3 miles", "From £295", "Not an emergency service"],
   image: homeVisitsPageImage,
-};
-
-export const chronicDisease = {
-  id: "chronic-disease-management",
-  booking: { url: bookGp },
-  number: "06",
-  title: "Chronic Disease Management",
-  pill: "Structured support",
-  lead: "Living with a long-term condition such as diabetes, hypertension or high cholesterol requires consistent, informed support. Our GPs will work with you to develop a structured, proactive management plan, reviewing your condition regularly and adjusting your care as your needs evolve.",
-  cards: [
-    {
-      number: "01",
-      title: "More than repeat prescriptions",
-      text: "Managing a long term condition well is about more than repeat prescriptions, it’s about a doctor who knows your history and stays ahead of changes in your health.",
-      image: chronicDiseaseDesktop1,
-    },
-    {
-      number: "02",
-      title: "An active, ongoing approach",
-      text: "We take an active, ongoing approach, rather than a reactive one. Your GP will work with you to set clear, realistic goals, monitor key markers over time, and adjust your treatment plan as your circumstances change, giving you the confidence that your condition is being properly and consistently managed.",
-      image: chronicDiseaseDesktop2,
-    },
-    {
-      number: "03",
-      title: "The same GP at each review",
-      text: "Because you’ll ideally see the same GP at each review, care doesn’t have to start from scratch every time, your doctor already understands your history, your treatment response, and what matters to you. This continuity often makes it easier to catch small changes early, before they become bigger problems.",
-      image: chronicDiseaseDesktop3,
-    },
-  ],
-  chips: [
-    "30-minute new consultations",
-    "20-minute follow-ups",
-    "Same-day access where possible",
-  ],
 };
 
 export const teleconsultations = {

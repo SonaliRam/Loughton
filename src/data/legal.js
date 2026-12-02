@@ -4,14 +4,14 @@ export const privacyPolicy = {
   "label": "Legal",
   "title": "Privacy Policy",
   "subtitle": "Your privacy matters to us.",
-  "intro": "Last updated: [PLACEHOLDER: date]",
+  "intro": "Last updated: 1 December 2026",
   "sections": [
     {
       "title": "Who We Are",
       "content": [
         {
           "type": "paragraph",
-          "text": "Loughton Private GP is operated by [PLACEHOLDER: legal company name], company number 15899630, with its registered office at 124 The Lindens, Loughton, IG10 3HU. Our clinic is at 110 High Road, Loughton, IG10 4HJ, United Kingdom."
+          "text": "Loughton Private GP is operated by Loughton Private GP Ltd, company number 15899630, with its registered office at 124 The Lindens, Loughton, IG10 3HU. Our clinic is at 110 High Road, Loughton, IG10 4HJ, United Kingdom."
         },
         {
           "type": "paragraph",
@@ -19,7 +19,7 @@ export const privacyPolicy = {
         },
         {
           "type": "paragraph",
-          "text": "We handle personal information in line with the UK General Data Protection Regulation (UK GDPR), the Data Protection Act 2018, the Privacy and Electronic Communications Regulations (PECR) and the common law duty of confidentiality. We are the data controller for the information described in this policy. Our ICO registration number is [PLACEHOLDER: ICO registration number]."
+          "text": "We handle personal information in line with the UK General Data Protection Regulation (UK GDPR), the Data Protection Act 2018, the Privacy and Electronic Communications Regulations (PECR) and the common law duty of confidentiality. We are the data controller for the information described in this policy. Our ICO registration number is ZB749625."
         }
       ]
     },
@@ -148,7 +148,7 @@ export const privacyPolicy = {
       "content": [
         {
           "type": "paragraph",
-          "text": "Appointments can be booked online through Semble, a healthcare software platform. Semble collects the details needed to arrange your appointment, such as your name, contact details, date of birth and appointment type. [PLACEHOLDER: whether Semble is also used for medical records, payments, reminders or video consultations]"
+          "text": "Appointments can be booked online through Semble, a healthcare software platform. Semble collects the details needed to arrange your appointment, such as your name, contact details, date of birth and appointment type. Semble is also used for our medical records, payments (through Semble Pay), appointment reminders and video consultations."
         }
       ]
     },
@@ -166,7 +166,7 @@ export const privacyPolicy = {
         },
         {
           "type": "paragraph",
-          "text": "[PLACEHOLDER: whether calls are recorded, and how WhatsApp messages are stored]"
+          "text": "We do not record telephone calls. WhatsApp messages are held on our encrypted WhatsApp Business account."
         }
       ]
     },
@@ -192,7 +192,7 @@ export const privacyPolicy = {
         },
         {
           "type": "paragraph",
-          "text": "[PLACEHOLDER: list of service providers]"
+          "text": "Our main service providers are Semble (online booking, medical records, reminders and video consultations), Semble Pay (payments) and our website management agency."
         },
         {
           "type": "paragraph",

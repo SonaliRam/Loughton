@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { gsap } from "../../lib/gsap";
 import { footerLinks, siteInfo, socialLinks } from "../../data/site";
 import { mainServices, moreServices } from "../../data/services";
+import CqcWidget from "../ui/CqcWidget";
 import Logo from "../ui/Logo";
 import { ChevronDownIcon, FacebookIcon, InstagramIcon } from "../ui/Icons";
 
@@ -84,6 +85,7 @@ function Footer() {
           <address className="text-small mt-6 max-w-[26.25rem] not-italic">
             {siteInfo.address.join(" ")}
           </address>
+          <CqcWidget className="mt-6" />
         </div>
 
         <FooterColumn
