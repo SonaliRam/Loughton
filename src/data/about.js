@@ -18,16 +18,6 @@ import valuePrevention from "../assets/images/All devices 700 × 440 px_Preventi
 import valueAccess from "../assets/images/All devices 700 × 440 px_Accessibility & Convenience.webp";
 import valueTrust from "../assets/images/All devices 700 × 440 px_Trust & Partnership.webp";
 
-export const aboutBanner = {
-  // label and title are visually hidden on the banner, but kept for SEO and screen readers
-  label: "About Loughton Private GP",
-  title: "Private healthcare rooted in community, driven by purpose.",
-  // the file lives in the public/videos folder
-  video: "/videos/Loughton%20Horizontal%20Banner.mp4",
-  // the vertical (9:16) version, used on phones
-  videoMobile: "/videos/Loughton%20Vertical%20Banner.mp4",
-};
-
 // images for all three story rows
 export const aboutStory = {
   title: "Our Story",

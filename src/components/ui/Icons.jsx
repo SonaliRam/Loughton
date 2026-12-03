@@ -60,14 +60,6 @@ export function InstagramIcon({ className }) {
   );
 }
 
-export function LinkedInIcon({ className }) {
-  return (
-    <FilledSvg className={className} width={448} height={512}>
-      <path d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z" />
-    </FilledSvg>
-  );
-}
-
 export function FacebookIcon({ className }) {
   return (
     <FilledSvg className={className} width={320} height={512}>
@@ -98,14 +90,6 @@ export function CheckCircleIcon({ className }) {
       <circle cx="12" cy="12" r="11" />
       <path d="M8 12.5l3 3 5-6" />
     </StrokeSvg>
-  );
-}
-
-export function StarIcon({ className }) {
-  return (
-    <FilledSvg className={className} width={24} height={24}>
-      <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" />
-    </FilledSvg>
   );
 }
 
