@@ -1,13 +1,19 @@
-import ServicesBanner from "../components/sections/ServicesBanner";
-import ServiceTicker from "../components/sections/ServiceTicker";
-import ServiceSplit from "../components/sections/ServiceSplit";
+import Reviews from "../components/sections/Reviews";
 import ServiceBloodTests from "../components/sections/ServiceBloodTests";
-import ServiceWomensHealth from "../components/sections/ServiceWomensHealth";
+import ServiceCta from "../components/sections/ServiceCta";
+import ServicesBanner from "../components/sections/ServicesBanner";
+import ServiceSplit from "../components/sections/ServiceSplit";
 import ServiceSquare from "../components/sections/ServiceSquare";
 import ServiceTeleconsultations from "../components/sections/ServiceTeleconsultations";
-import ServiceCta from "../components/sections/ServiceCta";
-import { childHealth, diagnostics, homeVisits, jointInjections, serviceSplits } from "../data/servicePage";
-import Reviews from "../components/sections/Reviews";
+import ServiceTicker from "../components/sections/ServiceTicker";
+import ServiceWomensHealth from "../components/sections/ServiceWomensHealth";
+import {
+  childHealth,
+  diagnostics,
+  homeVisits,
+  jointInjections,
+  serviceSplits,
+} from "../data/servicePage";
 // pick a split service by its id, so the page order is clear in one place
 const getSplit = (id) => serviceSplits.find((service) => service.id === id);
 

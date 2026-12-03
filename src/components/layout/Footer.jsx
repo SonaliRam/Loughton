@@ -1,3 +1,4 @@
+import Button from "../ui/Button";
 import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { gsap } from "../../lib/gsap";
@@ -48,6 +49,13 @@ const legalLinks = [
   { label: "Terms & Conditions", to: "/terms-and-conditions" },
 ];
 
+const companyRecord = `https://find-and-update.company-information.service.gov.uk/company/${siteInfo.companyNumber}`;
+const registrationDetails = [
+  { label: "Company No.", value: siteInfo.companyNumber, href: companyRecord },
+  { label: "CQC Reg. No.", value: siteInfo.cqcNumber, href: siteInfo.cqcUrl },
+  { label: "Registered address", value: siteInfo.registeredAddress, href: companyRecord },
+];
+
 function Footer() {
   const footerRef = useRef(null);
   const [openColumn, setOpenColumn] = useState(null);
@@ -84,16 +92,16 @@ function Footer() {
           <address className="text-small mt-6 max-w-[26.25rem] not-italic">
             {siteInfo.address.join(" ")}
           </address>
-          <a
+          <Button
             href={siteInfo.cqcUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-small mt-5 inline-flex items-center gap-2 rounded-full border border-cream px-4 py-2 text-body transition-colors hover:text-ink"
+            className="mt-5 gap-2 !rounded-full !px-4 !py-2 !text-[length:var(--fs-small)] !whitespace-normal"
           >
             Registered with the Care Quality Commission
             <span aria-hidden="true">→</span>
             <span className="sr-only">(view our CQC profile, opens in a new tab)</span>
-          </a>
+          </Button>
         </div>
 
         <FooterColumn
@@ -197,18 +205,21 @@ function Footer() {
             ))}
           </ul>
 
-          <div className="mt-6 flex flex-col gap-4 border-t border-cream pt-6 md:flex-row md:items-start md:justify-between md:gap-10">
-            <p className="text-small">
-              © {currentYear} Loughton Private GP. <br className="md:hidden" />
-              All rights reserved.
-            </p>
-            <div className="text-small text-muted md:text-right">
-              <p>
-                Company No. {siteInfo.companyNumber} <span className="hidden md:inline">·</span>
-                <br className="md:hidden" /> CQC Reg. No. {siteInfo.cqcNumber}
-              </p>
-              <p className="mt-1">Registered address: {siteInfo.registeredAddress}</p>
-            </div>
+          <div className="mt-6 border-t border-cream pt-5 lg:px-6 lg:text-center xl:px-16">
+            <p className="!text-xs md:!text-sm">© {currentYear} Loughton Private GP. All rights reserved.</p>
+            <dl className="mt-4 grid gap-y-2 pb-2 text-[length:clamp(10px,2.85vw,13px)] text-muted lg:mt-3 lg:flex lg:items-baseline lg:justify-center lg:gap-x-4 lg:whitespace-nowrap lg:text-sm">
+              {registrationDetails.map(({ label, value, href }, index) => (
+                <div key={label}>
+                  {index > 0 && <span aria-hidden="true" className="mr-4 hidden lg:inline">|</span>}
+                  <dt className="inline font-medium text-body">{label}:</dt>{" "}
+                  <dd className="inline">
+                    <a href={href} className="underline decoration-tan underline-offset-2 hover:text-ink hover:decoration-ink">
+                      {value}
+                    </a>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </div>

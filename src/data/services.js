@@ -5,7 +5,7 @@ import teleconsultationImage from "../assets/images/Teleconsultations.webp";
 import weightManagementImage from "../assets/images/Weight-Management.webp";
 import womensHealthImage from "../assets/images/Women’s Health.webp";
 import diagnosticsImage from "../assets/images/Diagnosticsservice.webp";
-import childHealthImage from "../assets/images/Child Healthservice.webp";
+import childHealthImage from "../assets/images/Child Health newimage.webp";
 import jointInjectionsImage from "../assets/images/Joint Injectionsservice.webp";
 import homeVisitsImage from "../assets/images/Home Visitsservice.webp";
 
@@ -14,7 +14,7 @@ export const mainServices = [
   {
     title: "GP Consultations",
     to: "/services#gp-consultations",
-    price: "From £120",
+    price: "New consultations £120",
     image: gpConsultationImage,
     text: "Fast, personal access to an experienced doctor, often on the same day. We assess and treat a wide range of conditions, provide private prescriptions, arrange investigations, and refer on to specialists when needed. Ideal for anyone who wants prompt, thorough care without a long wait.",
   },
@@ -57,7 +57,7 @@ export const moreServices = [
     to: "/services#weight-management",
     image: weightManagementImage,
     price: "From £150",
-    text: "Our doctor-led weight management service includes clinical assessment, baseline blood tests, body composition review and personalised planning. Initial consultations start from £150, with medication costs confirmed separately.",
+    text: "Our doctor-led weight management service includes clinical assessment, body composition review and personalised planning. Initial consultations start from £150, with blood tests included in the £270 option. Medication costs are confirmed separately.",
   },
   {
     title: "Child Health",
@@ -69,13 +69,13 @@ export const moreServices = [
     title: "Joint Injections",
     to: "/services#joint-injections",
     image: jointInjectionsImage,
-    text: "GP-led corticosteroid injections, provided by Dr Mansimran Cheema, to help reduce joint pain, swelling and stiffness and improve mobility. An initial GP consultation is required to assess whether an injection is right for you.",
+    text: "GP-led corticosteroid injections, provided by Dr Mansimran Cheema, to help reduce joint pain, swelling and stiffness and improve mobility. An initial GP consultation is required to assess whether an injection is right for you. Joint injections are £120 plus the cost of the steroid injection.",
   },
   {
     title: "Home Visits",
     to: "/services#home-visits",
     image: homeVisitsImage,
-    text: "Personalised GP care in the comfort of your own home, within a 3-mile radius of our practice. Our GP can carry out a full assessment and, where appropriate, arrange tests, prescriptions and referrals. Home visits start from £295.",
+    text: "Personalised GP care in the comfort of your own home, within a 3-mile radius of our practice. Our GP can carry out a full assessment and, where appropriate, arrange tests, prescriptions and referrals. Home visits start from £250, depending on location.",
   },
 ];
 

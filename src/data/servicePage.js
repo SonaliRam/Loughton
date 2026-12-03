@@ -1,4 +1,4 @@
-import { bookingLinks } from "./booking";
+import { bookingPageLinks } from "./booking";
 import preventiveHealthPageImage from "../assets/images/service-page-Preventive Health Checks.webp";
 import bloodTestsMobileImage from "../assets/images/service-page-Mobile 800 × 500 px Blood Tests & Investigations.webp";
 import bloodTestsDesktopImage from "../assets/images/service-page-Tablet & desktop 2560 × 1280 px Blood Tests & Investigations.webp";
@@ -6,16 +6,16 @@ import womensHealthPageImage from "../assets/images/service-page-780 × 1040 px 
 import weightManagementPageImage from "../assets/images/service-page-Weight Management1140X1425.webp";
 import teleconsultationsPageImage from "../assets/images/service-page-All devices 920 × 1150 px copy_Teleconsultations.webp";
 import diagnosticsPageImage from "../assets/images/Diagnosticshome.webp";
-import childHealthPageImage from "../assets/images/ChildHealthhome.webp";
+import childHealthPageImage from "../assets/images/Child Health newimage2.webp";
 import jointInjectionsPageImage from "../assets/images/JointInjectionshome.webp";
 import homeVisitsPageImage from "../assets/images/HomeVisitshomepage.webp";
-import gpConsultationsPageImage from "../assets/images/service-page-gp-consultation1140 x 1425 copy.webp";
+import gpConsultationsPageImage from "../assets/images/GPConsultationsnewimg.webp";
 // every service on the Services page; the id is used for the anchor links from the home page cards
 // Semble booking links come from booking.js so they are only stored once
-const bookGp = bookingLinks.gp;
-const bookWeight = bookingLinks.weight;
-const bookMenopause = bookingLinks.menopause;
-const bookHealthCheck = bookingLinks.healthCheck;
+const bookGp = bookingPageLinks.gp;
+const bookWeight = bookingPageLinks["weight-management"];
+const bookMenopause = bookingPageLinks.menopause;
+const bookHealthCheck = bookingPageLinks["health-check"];
 
 export const serviceTicker = [
   "GP Consultations",
@@ -36,15 +36,15 @@ export const serviceSplits = [
     booking: { url: bookGp },
     number: "01",
     title: "GP Consultations",
-    pill: "From £120",
+    pill: "New consultations £120",
     paragraphs: [
       "Fast, personal access to an experienced doctor, often on the same day. We assess and treat a wide range of conditions, provide private prescriptions, arrange investigations, and refer on to specialists when needed. Ideal for anyone who wants prompt, thorough care without a long wait.",
       "Whether it’s a new symptom, an ongoing concern, or something you simply haven’t had time to get checked, our GP consultations give you the space to be properly heard. Your doctor will take a full history, examine you thoroughly, and talk you through next steps in plain, unhurried terms, no 10-minute clock running in the background.",
       "You’ll leave with a clear plan, whether that’s a prescription, a referral, further tests, or simply reassurance. And because continuity of care matters to us, you can choose to see the same GP at every visit, so your doctor builds a real picture of your health over time.",
     ],
     chips: [
-      "30-minute new consultations",
-      "20-minute follow-ups",
+      "New consultations £120 / 30 min",
+      "Follow-ups £90 / 20 min",
       "Same-day access where possible",
     ],
     flip: false,
@@ -77,8 +77,8 @@ export const serviceSplits = [
     title: "Weight Management",
     pill: "From £150",
     paragraphs: [
-      "Our doctor-led weight management service includes clinical assessment, baseline blood tests, body composition review and personalised planning. Initial consultations are £150 for 45 minutes, or £270 for 60 minutes including blood tests, with 20-minute follow-ups at £90. Medication costs are confirmed separately.",
-      "Sustainable weight management starts with understanding what’s actually driving the numbers, not just prescribing a quick fix. Your initial consultation includes a full clinical assessment and relevant blood tests, so your plan is built on real data about your metabolic health, not guesswork.",
+      "Our doctor-led weight management service includes clinical assessment, body composition review and personalised planning. Initial consultations are £150 for 45 minutes, or £270 for 60 minutes including blood tests, with 20-minute follow-ups at £90. Medication costs are confirmed separately.",
+      "Sustainable weight management starts with understanding what’s actually driving the numbers, not just prescribing a quick fix. Your initial consultation includes a full clinical assessment. The 60-minute option includes blood tests.",
       "At your follow-up, your GP will review your results and agree a structured, personalised plan together, whether that involves lifestyle changes, medical treatment, or a combination of both, with ongoing support as your journey progresses.",
       "We take a whole-person approach rather than focusing on the number on the scale alone, considering factors such as sleep, stress, hormonal health and existing medical conditions that may be affecting your progress. Ongoing follow-up ensures your plan evolves with you, rather than being a one-off intervention.",
     ],
@@ -183,7 +183,7 @@ export const jointInjections = {
   booking: { url: bookGp },
   number: "09",
   title: "Joint Injections",
-  pill: "£120 + injection cost",
+  pill: "£120 + cost of steroid injection",
   paragraphs: [
     "Helping you move more freely and live more comfortably. We understand how joint pain and stiffness can impact your everyday life, from carrying out simple daily activities to exercising and maintaining your independence. Our GP-led joint injection service offers a personalised, evidence-based approach to managing pain and improving mobility.",
     "Corticosteroid injections, sometimes referred to as steroid injections, involve administering an anti-inflammatory medication directly into an affected joint or surrounding soft tissue. By targeting the area of inflammation, injections can help reduce pain, swelling and stiffness. They can be particularly beneficial when symptoms have not improved with other treatments, such as pain relief, activity modification or physiotherapy.",
@@ -191,7 +191,7 @@ export const jointInjections = {
     "Our joint injection service is provided by Dr Mansimran Cheema. An initial GP consultation is required to explore the underlying cause of your symptoms, review your medical history and carry out a detailed physical examination. Further investigations, such as an X-ray or ultrasound scan, may be recommended to help establish a diagnosis and guide treatment.",
     "If a joint injection is clinically appropriate, we will discuss the expected benefits, potential risks and alternative treatment options with you. Depending on the outcome of your assessment, the injection may be performed during the same appointment or arranged for a later date.",
   ],
-  chips: ["Provided by Dr Mansimran Cheema", "Initial GP consultation required", "Steroid injection cost charged separately"],
+  chips: ["30-minute appointment", "Provided by Dr Mansimran Cheema", "Initial GP consultation required", "Steroid injection cost charged separately"],
   flip: true,
   image: jointInjectionsPageImage,
 };
@@ -202,16 +202,16 @@ export const homeVisits = {
   booking: { url: "/contact", label: "Enquire now" },
   number: "10",
   title: "Home Visits",
-  pill: "From £295",
+  pill: "From £250",
   left: [
     "At Loughton Private GP, we understand that attending the practice in person may not always be possible. Our home visit service allows you to receive high-quality, personalised medical care in the comfort of your own home.",
     "We offer home visits within a 3-mile radius of our practice, subject to clinical suitability and GP availability.",
   ],
   right: [
     "During your visit, our GP can carry out a comprehensive clinical assessment, physical examination and, where appropriate, arrange blood tests, urine tests, swabs, prescriptions and onward specialist referrals.",
-    "Home visits are available from £295. Please contact us directly to discuss your requirements, location and appointment availability. Please note that our home visit service is not an emergency service. In a medical emergency, please call 999.",
+    "Home visits start from £250, depending on location. Please contact us directly to discuss your requirements, location and appointment availability. Please note that our home visit service is not an emergency service. In a medical emergency, please call 999.",
   ],
-  chips: ["Within 3 miles", "From £295", "Not an emergency service"],
+  chips: ["Within 3 miles", "From £250", "Not an emergency service"],
   image: homeVisitsPageImage,
 };
 

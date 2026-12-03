@@ -14,7 +14,6 @@ export const contactLocation = {
     "Pay and display parking available at High Beech Car Park (nearby).",
     "We offer evening appointments on weekdays and Saturday morning clinics, designed specifically for those whose schedules make daytime appointments difficult.",
   ],
-  // add the link to the parking directions here, the link is hidden while this is empty
   parkingUrl: "",
   mapSrc: "https://www.google.com/maps?q=110+High+Road,+Loughton,+IG10+4HJ&output=embed",
 };

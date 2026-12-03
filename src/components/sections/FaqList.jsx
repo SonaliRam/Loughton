@@ -1,8 +1,9 @@
 import { useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { faqCategories, faqs } from "../../data/faqs";
 import useReveal from "../../hooks/useReveal";
-function FaqItem({ item, id }) {
-  const [open, setOpen] = useState(false);
+function FaqItem({ item, id, initiallyOpen }) {
+  const [open, setOpen] = useState(initiallyOpen);
   return (
     <article>
       <h3 className="font-body">
@@ -39,18 +40,27 @@ function FaqItem({ item, id }) {
         id={`${id}-answer`}
         role="region"
         aria-label={item.question}
+        aria-hidden={!open}
         className={`grid transition-[grid-template-rows] duration-500 ease-out ${
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}
       >
         <div className="overflow-hidden">
-          <p className="pb-6 pr-14 text-muted">{item.answer}</p>
+          <p className="pb-6 pr-14 text-muted">
+            {item.answer}
+            {item.link && (
+              <Link to={item.link.to} tabIndex={open ? undefined : -1} className="mt-2 block w-fit text-ink underline decoration-tan underline-offset-4 hover:decoration-ink">
+                {item.link.label}
+              </Link>
+            )}
+          </p>
         </div>
       </div>
     </article>
   );
 }
 function FaqList() {
+  const { hash } = useLocation();
   const sectionRef = useRef(null);
   const [category, setCategory] = useState("all");
   useReveal(sectionRef, "[data-reveal]", { y: 30, stagger: 0.08 });
@@ -128,10 +138,16 @@ function FaqList() {
         {visible.map((item) => (
           <div
             key={item.question}
+            id={item.id}
             data-reveal
-            className="border-t border-tan/50 last:border-b"
+            className="scroll-mt-36 border-t border-tan/50 last:border-b"
           >
-            <FaqItem item={item} id={`faq-${faqs.indexOf(item)}`} />
+            <FaqItem
+              key={`${item.id === "fees" && hash === "#fees"}`}
+              item={item}
+              id={`faq-${faqs.indexOf(item)}`}
+              initiallyOpen={item.id === "fees" && hash === "#fees"}
+            />
           </div>
         ))}
       </div>

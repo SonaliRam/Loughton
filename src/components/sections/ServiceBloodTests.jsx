@@ -15,7 +15,7 @@ const iconProps = {
   className: "block h-[52px] w-[52px] text-tan",
 };
 
-// service 03: light layout with a text row, a wide image and three facts that draw themselves in
+// The image and the three information rows reveal as the patient scrolls.
 function ServiceBloodTests() {
   const {
     id,
@@ -74,14 +74,14 @@ function ServiceBloodTests() {
         scrollTrigger: { trigger: "[data-blood='text']", start: "top 92%", end: "top 60%", scrub: true },
       });
 
-      // the wide image opens from the centre like a curtain
+      // The image opens from the centre like a curtain.
       gsap.fromTo(
-        "[data-blood='wide']",
+        "[data-blood='image']",
         { clipPath: "inset(0 50% 0 50%)" },
         {
           clipPath: "inset(0 0% 0 0%)",
           ease: "none",
-          scrollTrigger: { trigger: "[data-blood='wide']", start: "top 90%", end: "top 35%", scrub: true },
+          scrollTrigger: { trigger: "[data-blood='image']", start: "top 90%", end: "top 35%", scrub: true },
         }
       );
 
@@ -179,90 +179,92 @@ function ServiceBloodTests() {
           </div>
         </div>
 
-        <div
-          data-blood="wide"
-          className="relative mt-12 aspect-[16/10] w-full overflow-hidden rounded-box border border-tan bg-cream md:aspect-[16/8] xl:max-h-[calc(100svh-7.9375rem)]"
-        >
-          <img
-            src={image}
-            srcSet={`${mobileImage} 800w, ${image} 2560w`}
-            alt=""
-            loading="lazy"
-            className="h-full w-full object-cover"
-          />
-          {!image ? (
-            <ImageSize
-              sizes={[
-                { device: "Mobile", size: "800 × 500 px" },
-                { device: "Tablet & desktop", size: "2560 × 1280 px" },
-              ]}
+        <div className="mt-10 grid items-start gap-7 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 xl:mt-12 xl:gap-16">
+          <div
+            data-blood="image"
+            className="relative aspect-[16/10] w-full overflow-hidden rounded-box border border-tan bg-cream md:aspect-[4/3]"
+          >
+            <img
+              src={image}
+              srcSet={`${mobileImage} 800w, ${image} 2560w`}
+              sizes="(min-width: 1440px) 40vw, (min-width: 768px) 42vw, 100vw"
+              alt=""
+              loading="lazy"
+              className="h-full w-full object-cover"
             />
-          ) : null}
+            {!image ? (
+              <ImageSize
+                sizes={[
+                  { device: "Mobile", size: "800 × 500 px" },
+                  { device: "Tablet & desktop", size: "2560 × 1280 px" },
+                ]}
+              />
+            ) : null}
+          </div>
+
+          <div data-blood="stats" className="min-w-0">
+            <div data-blood="stat" className="relative grid grid-cols-[4rem_minmax(0,1fr)] items-start gap-4 py-6 xl:grid-cols-[5rem_minmax(0,1fr)] xl:gap-6">
+              <i
+                data-blood="line"
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-px origin-left bg-tan"
+              />
+              <p
+                data-blood="fade"
+                className="font-heading !text-2xl !leading-none text-ink xl:!text-3xl"
+                aria-label={priceFrom === priceTo ? `£${priceFrom}` : `£${priceFrom} to £${priceTo}`}
+              >
+                {/* a single price shows one number, a range shows both */}
+                £<span ref={fromRef}>{priceFrom}</span>
+                {priceFrom !== priceTo && (
+                  <>
+                    –<span ref={toRef}>{priceTo}</span>
+                  </>
+                )}
+              </p>
+              <p data-blood="fade" className="text-body">
+                {priceText}
+              </p>
+            </div>
+
+            <div data-blood="stat" className="relative grid grid-cols-[4rem_minmax(0,1fr)] items-start gap-4 py-6 xl:grid-cols-[5rem_minmax(0,1fr)] xl:gap-6">
+              <i
+                data-blood="line"
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-px origin-left bg-tan"
+              />
+              <svg {...iconProps}>
+                <circle cx="26" cy="26" r="23" pathLength="1" data-draw />
+                <path d="M16 27l7 7 14-15" pathLength="1" data-draw />
+              </svg>
+              <p data-blood="fade" className="text-body">
+                {reviewText}
+              </p>
+            </div>
+
+            <div data-blood="stat" className="relative grid grid-cols-[4rem_minmax(0,1fr)] items-start gap-4 py-6 xl:grid-cols-[5rem_minmax(0,1fr)] xl:gap-6">
+              <i
+                data-blood="line"
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-px origin-left bg-tan"
+              />
+              <svg {...iconProps}>
+                <path d="M3 28h12l5-14 8 26 6-18 3 6h12" pathLength="1" data-draw />
+              </svg>
+              <p data-blood="fade" className="text-body">
+                {diagnosticsText}
+              </p>
+            </div>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              {chips.map((chip) => (
+                <li key={chip} className="rounded-box border border-tan/60 px-3.5 py-1 text-small text-muted">
+                  {chip}
+                </li>
+              ))}
+            </ul>
+            <BookButton booking={bloodTests.booking} serviceTitle={bloodTests.title} />
+          </div>
         </div>
-
-        <div data-blood="stats" className="mt-12 grid md:grid-cols-3 md:gap-10">
-          <div data-blood="stat" className="relative py-7">
-            <i
-              data-blood="line"
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-px origin-left bg-tan"
-            />
-            <p
-              data-blood="fade"
-              className="font-heading text-5xl leading-none text-ink xl:text-6xl"
-              aria-label={priceFrom === priceTo ? `£${priceFrom}` : `£${priceFrom} to £${priceTo}`}
-            >
-              {/* a single price shows one number, a range shows both */}
-              £<span ref={fromRef}>{priceFrom}</span>
-              {priceFrom !== priceTo && (
-                <>
-                  –<span ref={toRef}>{priceTo}</span>
-                </>
-              )}
-            </p>
-            <p data-blood="fade" className="mt-3 text-muted">
-              {priceText}
-            </p>
-          </div>
-
-          <div data-blood="stat" className="relative py-7">
-            <i
-              data-blood="line"
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-px origin-left bg-tan"
-            />
-            <svg {...iconProps}>
-              <circle cx="26" cy="26" r="23" pathLength="1" data-draw />
-              <path d="M16 27l7 7 14-15" pathLength="1" data-draw />
-            </svg>
-            <p data-blood="fade" className="mt-4 text-muted">
-              {reviewText}
-            </p>
-          </div>
-
-          <div data-blood="stat" className="relative py-7">
-            <i
-              data-blood="line"
-              aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-px origin-left bg-tan"
-            />
-            <svg {...iconProps}>
-              <path d="M3 28h12l5-14 8 26 6-18 3 6h12" pathLength="1" data-draw />
-            </svg>
-            <p data-blood="fade" className="mt-4 text-muted">
-              {diagnosticsText}
-            </p>
-          </div>
-        </div>
-
-        <ul className="mt-8 flex flex-wrap gap-2">
-          {chips.map((chip) => (
-            <li key={chip} className="rounded-box border border-tan/60 px-3.5 py-1 text-small text-muted">
-              {chip}
-            </li>
-          ))}
-        </ul>
-          <BookButton booking={bloodTests.booking} serviceTitle={bloodTests.title} />
       </div>
     </section>
   );

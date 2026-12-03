@@ -32,9 +32,11 @@ export const faqs = [
   },
   {
     category: "appointments",
+    id: "fees",
     question: "How much does a consultation cost?",
     answer:
-      "New face-to-face GP consultations and child consultations are £120 for 30 minutes. Follow-up appointments are £90, and telephone or video consultations are £90 for 20 minutes. Weight management starts from £150, menopause assessments are £150, health checks start from £360, joint injections are £120 plus the cost of the injection, and venepuncture for blood tests is £30 plus laboratory costs. Home visits within 3 miles of the practice start from £295. We are transparent about all fees before you book.",
+      "A new face-to-face GP appointment is £120 for 30 minutes. See the full price list for appointment durations, follow-up fees and any additional costs.",
+    link: { to: "/pricing", label: "View full pricing" },
   },
   {
     category: "booking",

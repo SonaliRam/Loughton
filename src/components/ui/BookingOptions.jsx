@@ -1,49 +1,121 @@
+import { useEffect, useRef, useState } from "react";
 import { bookingOptions } from "../../data/booking";
-import Button from "./Button";
+import { ArrowRightIcon, CalendarIcon, CheckCircleIcon, HeartCircleIcon, HeartIcon, ShieldIcon } from "./Icons";
 
-// online booking choices, each opens the clinic's Semble booking page in a new tab
-function BookingOptions() {
+const patientTypes = [
+  { label: "New patient", description: "This is my first appointment with Loughton Private GP.", icon: CalendarIcon },
+  { label: "Existing patient", description: "I have registered with Loughton Private GP before.", icon: CheckCircleIcon },
+];
+
+const appointmentIcons = {
+  "GP Consultation": HeartCircleIcon,
+  "Health Check": ShieldIcon,
+  "Weight Management": CalendarIcon,
+  "Menopause & Women’s Health": HeartIcon,
+};
+
+const choiceClass = "flex w-full cursor-pointer items-start gap-4 rounded-box border border-tan/55 bg-white p-4 text-left transition-colors hover:border-[#76634d] hover:bg-cream/50 sm:p-5";
+
+function BookingOptions({ preselectedAppointment }) {
+  const [patientType, setPatientType] = useState(null);
+  const [selectedAppointment, setAppointment] = useState(null);
+  const appointment = patientType ? preselectedAppointment ?? selectedAppointment : null;
+  const stepCount = preselectedAppointment ? 2 : 3;
+  const step = appointment ? stepCount : patientType ? 2 : 1;
+  const headingRef = useRef(null);
+  const previousStep = useRef(step);
+
+  useEffect(() => {
+    if (previousStep.current === step) return;
+    previousStep.current = step;
+    headingRef.current?.focus();
+  }, [step]);
+
   return (
-    <div>
-      <p className="label">Book online</p>
-      <h3 className="mt-4">Choose your appointment</h3>
-      <p className="mt-4">
-        Select the type of appointment below to see live availability and book securely through our online booking system.
-      </p>
-
-      <ul className="mt-8 grid gap-4">
-        {bookingOptions.map((option) => {
-          const isExternal = option.url.startsWith("http");
-
-          return (
-            <li
-              key={option.title}
-              className="flex flex-col gap-4 rounded-box border border-tan/40 p-5 sm:flex-row sm:items-center sm:justify-between md:p-6"
+    <section data-booking-form={appointment ? "" : undefined} aria-labelledby="booking-step-heading" className={appointment ? "overflow-hidden rounded-box border border-tan/40 bg-white" : undefined}>
+      <div className={appointment ? "px-5 pt-4 pb-4 sm:px-7" : "pb-2"}>
+        <div className="mb-4 flex min-h-8 items-center justify-between gap-4">
+          {step > 1 ? (
+            <button
+              type="button"
+              onClick={() => {
+                if (selectedAppointment) setAppointment(null);
+                else setPatientType(null);
+              }}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-box px-2 py-1.5 font-medium hover:bg-cream"
             >
-              <div>
-                <p className="text-lead text-ink">{option.title}</p>
-                <p className="text-small mt-1">{option.text}</p>
-              </div>
-              {isExternal ? (
-                <Button
-                  href={option.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${option.label}: ${option.title} (opens in a new tab)`}
-                  className="shrink-0"
-                >
-                  {option.label}
-                </Button>
-              ) : (
-                <Button to={option.url} variant="outline" aria-label={`${option.label}: ${option.title}`} className="shrink-0">
-                  {option.label}
-                </Button>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-    </div>
+              <ArrowRightIcon className="h-4 w-4 rotate-180" />
+              Back
+            </button>
+          ) : (
+            <span className="label">Book online</span>
+          )}
+          <span className="text-small text-muted">Step {step} of {stepCount}</span>
+        </div>
+
+        <h3 id="booking-step-heading" ref={headingRef} tabIndex={-1} className="scroll-mt-32 !text-2xl">
+          {appointment ? `Book ${appointment.title}` : patientType ? "Choose an appointment" : "Are you a new or existing patient?"}
+        </h3>
+        {patientType && <p className="text-small mt-2 text-muted">{patientType}</p>}
+        {!patientType && preselectedAppointment && (
+          <p className="text-small mt-2 text-muted">{preselectedAppointment.title}</p>
+        )}
+
+        {step === 1 && (
+          <ul className="mt-5 grid gap-3">
+            {patientTypes.map(({ label, description, icon: Icon }) => (
+              <li key={label}>
+                <button type="button" onClick={() => setPatientType(label)} className={choiceClass}>
+                  <Icon className="h-6 w-6 shrink-0 text-[#76634d]" />
+                  <span className="flex-1">
+                    <span className="block font-semibold text-ink">{label}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-muted">{description}</span>
+                  </span>
+                  <ArrowRightIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#76634d]" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {patientType && !appointment && (
+          <ul className="mt-5 grid gap-3 min-[1200px]:grid-cols-2">
+            {bookingOptions.map((option) => {
+              const Icon = appointmentIcons[option.title] || CalendarIcon;
+              return (
+                <li key={option.url}>
+                  <button type="button" onClick={() => setAppointment(option)} className={`${choiceClass} h-full`}>
+                    <Icon className="h-6 w-6 shrink-0 text-[#76634d]" />
+                    <span className="flex-1">
+                      <span className="block font-semibold text-ink">{option.title}</span>
+                      <span className="mt-1 block text-sm leading-relaxed text-muted">{option.text}</span>
+                    </span>
+                    <ArrowRightIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#76634d]" />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+
+      {appointment && (
+        <>
+          <div className="booking-form-viewport border-y border-tan/35">
+            <iframe
+              title={`Semble booking for ${appointment.title}`}
+              src={appointment.url}
+              allow="payment"
+              className="block border-0 bg-white"
+            />
+          </div>
+          <p className="text-small px-5 py-4 sm:px-8">
+            Trouble loading the form?{" "}
+            <a href={appointment.url} className="font-medium underline underline-offset-4">Continue on Semble</a>
+          </p>
+        </>
+      )}
+    </section>
   );
 }
 

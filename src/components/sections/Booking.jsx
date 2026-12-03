@@ -1,18 +1,27 @@
 import { useLayoutEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
+import Button from "../ui/Button";
 import { gsap } from "../../lib/gsap";
-import { bookingBenefits } from "../../data/booking";
+import { bookingBenefits, bookingOptions } from "../../data/booking";
 import { siteInfo } from "../../data/site";
 import useReveal from "../../hooks/useReveal";
 import BookingOptions from "../ui/BookingOptions";
 import { CheckCircleIcon } from "../ui/Icons";
-function Booking({ dark = false }) {
+
+function Booking() {
+  const [searchParams] = useSearchParams();
+  const selectedService = searchParams.get("service");
+  const preselectedAppointment = bookingOptions.find(({ id }) => id === selectedService);
   const sectionRef = useRef(null);
   const panelRef = useRef(null);
+  const backgroundRef = useRef(null);
+
   useReveal(panelRef, "[data-reveal]", { y: 30, stagger: 0.1 });
+
   useLayoutEffect(() => {
     const mm = gsap.matchMedia(sectionRef.current);
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from("[data-panel]", {
+      gsap.from(backgroundRef.current, {
         clipPath: "inset(0% 0% 100% 0%)",
         duration: 1.1,
         ease: "power3.inOut",
@@ -25,98 +34,65 @@ function Booking({ dark = false }) {
     });
     return () => mm.revert();
   }, []);
+
   return (
-    <section
-      ref={sectionRef}
-      id="booking"
-      aria-labelledby="booking-heading"
-      className="page-width-whole"
-    >
+    <section ref={sectionRef} id="booking" aria-labelledby="booking-heading" className="page-width-whole booking-layout">
       <div className="grid lg:grid-cols-[2fr_3fr]">
         <div ref={panelRef} className="relative">
-          <div
-            data-panel
-            aria-hidden="true"
-            className={`absolute inset-0 ${dark ? "bg-[#231e1b]" : "bg-cream"}`}
-          />
-          <div className="relative flex h-full flex-col px-5 py-12 md:px-10 md:py-16 xl:px-[5.625rem] xl:pb-[8rem] xl:pt-[7rem]">
-            <p data-reveal className="label">
-              Booking
-            </p>
-            <h2
+          <div ref={backgroundRef} data-panel aria-hidden="true" className="absolute inset-0 bg-[#231e1b]" />
+
+          <div className="relative px-5 py-12 md:px-10 md:py-16 xl:px-20 xl:py-24">
+            <p data-reveal className="label">Booking</p>
+            <h1
               id="booking-heading"
               data-reveal
-              className={`mt-6 max-w-[36rem] xl:mt-[3.75rem] ${dark ? "!text-white" : "text-ink"}`}
+              className="mt-6 max-w-[19ch] !leading-[1.15] !text-white xl:mt-10"
             >
-              Healthcare, delivered
-              <br className="hidden min-[1536px]:inline" /> with the time &amp;
-              <br className="hidden min-[1536px]:inline" /> attention it
-              deserves.
-            </h2>
-            <p
-              data-reveal
-              className={`text-lead mt-6 max-w-[36rem] xl:mt-[2.25rem] ${dark ? "!text-[#c9bdad]" : ""}`}
-            >
-              We offer flexible booking options to suit your schedule. Whether
-              you prefer to book online, call us directly, or reach us via
-              WhatsApp, our team will make the process as smooth and
-              straightforward as possible.
+              Healthcare, delivered with the time &amp; attention it deserves.
+            </h1>
+            <p data-reveal className="text-lead mt-5 max-w-[29rem] !text-[#e6ddd2]">
+              Book online to see live availability, or contact our team by phone or WhatsApp for help choosing an appointment.
             </p>
-            <ul className="mt-10 grid gap-6 xl:mt-[4rem] xl:gap-[2.5rem]">
-              {bookingBenefits.map((item) => (
-                <li
-                  key={item.title}
-                  data-reveal
-                  className="group flex items-center gap-5"
-                >
-                  <CheckCircleIcon className="h-12 w-12 shrink-0 text-tan transition-transform duration-300 group-hover:scale-110" />
+
+            <ul className="mt-8 grid max-w-[29rem] gap-6 xl:mt-10">
+              {bookingBenefits.map(({ title, text }) => (
+                <li key={title} data-reveal className="flex items-start gap-3">
+                  <CheckCircleIcon className="h-10 w-10 shrink-0 text-tan" />
                   <div>
-                    <p
-                      className={`text-lead ${dark ? "!text-white" : "text-body"}`}
-                    >
-                      {item.title}
-                    </p>
-                    <p
-                      className={`text-small mt-1 ${dark ? "!text-[#c9bdad]" : ""}`}
-                    >
-                      {item.text}
-                    </p>
+                    <p className="font-medium !text-white">{title}</p>
+                    <p className="text-small mt-0.5 !text-[#d6c7b6]">{text}</p>
                   </div>
                 </li>
               ))}
             </ul>
-            <div data-reveal className="mt-10 xl:mt-auto xl:pt-[4rem]">
+
+            <div data-reveal className="mt-8 xl:mt-10">
               <p className="label">Need help booking?</p>
-              <p
-                className={`text-lead mt-4 ${dark ? "!text-white" : "text-body"}`}
-              >
-                Call:{" "}
-                <a
-                  href={siteInfo.phoneLink}
-                  className="underline-offset-4 hover:underline"
-                >
-                  {siteInfo.phone}
-                </a>
+              <p className="mt-3 !text-white">
+                Call: <a href={siteInfo.phoneLink} className="underline-offset-4 hover:underline">{siteInfo.phone}</a>
               </p>
-              <p
-                className={`text-lead mt-2 ${dark ? "!text-white" : "text-body"}`}
-              >
-                Email:{" "}
-                <a
-                  href={`mailto:${siteInfo.email}`}
-                  className="underline-offset-4 hover:underline"
-                >
-                  {siteInfo.email}
-                </a>
+              <p className="mt-1 !text-white">
+                Email: <a href={`mailto:${siteInfo.email}`} className="break-words underline-offset-4 hover:underline">{siteInfo.email}</a>
               </p>
             </div>
           </div>
         </div>
-        <div className="px-5 py-12 md:px-10 md:py-16 lg:px-12 xl:pb-[4.5rem] xl:pl-[6rem] xl:pr-[10.5rem] xl:pt-[5.5rem]">
-          <BookingOptions />
+
+        <div className="booking-main min-w-0">
+          <div className="booking-main-content px-5 py-10 md:px-10 md:py-14 xl:px-20 xl:py-16">
+            <BookingOptions key={preselectedAppointment?.id ?? "all"} preselectedAppointment={preselectedAppointment} />
+            <div className="booking-home-visit mt-4 flex flex-col gap-3 rounded-box border border-tan/40 p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="!font-body !text-lg">Home visit</h2>
+                <p className="text-small mt-1">Contact the practice to arrange a visit.</p>
+              </div>
+              <Button to="/contact" variant="outline" className="w-fit shrink-0">Enquire now</Button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
+
 export default Booking;

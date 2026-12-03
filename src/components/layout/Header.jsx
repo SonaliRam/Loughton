@@ -1,14 +1,28 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { gsap, ScrollTrigger } from "../../lib/gsap";
 import { navLinks } from "../../data/site";
+import { teamDoctors } from "../../data/team";
+import { pricingGroups } from "../../data/pricing";
 import { mainServices, moreServices } from "../../data/services";
 import Logo from "../ui/Logo";
 import Button from "../ui/Button";
 import { ChevronDownIcon, CloseIcon, MenuIcon } from "../ui/Icons";
 
-// all services, shown in the Services dropdown
-const serviceLinks = [...mainServices, ...moreServices];
+const dropdownLinks = {
+  "/services": [...mainServices, ...moreServices],
+  "/our-team": teamDoctors.items.map(({ id, name }) => ({
+    title: name,
+    to: `/our-team?doctor=${id}#doctors-heading`,
+  })),
+  "/pricing": pricingGroups.map(({ id, title }) => ({ title, to: `/pricing#${id}` })),
+};
+
+const mobileDropdownLabels = {
+  "/services": "Services categories",
+  "/our-team": "Our Team profiles",
+  "/pricing": "Pricing categories",
+};
 
 const desktopLinkClass = ({ isActive }) =>
   `whitespace-nowrap border-b pb-1 text-ui transition-colors ${
@@ -24,12 +38,16 @@ const mobileLinkClass = ({ isActive }) =>
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const [mobileDropdown, setMobileDropdown] = useState(null);
   const headerRef = useRef(null);
   const menuRef = useRef(null);
   const menuOpenRef = useRef(false);
 
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setMobileDropdown(null);
+  };
 
   useEffect(() => {
     menuOpenRef.current = menuOpen;
@@ -40,10 +58,10 @@ function Header() {
     if (!menuOpen) return undefined;
 
     const onKeyDown = (event) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") closeMenu();
     };
     const onResize = () => {
-      if (window.innerWidth >= 1280) setMenuOpen(false);
+      if (window.innerWidth >= 1280) closeMenu();
     };
 
     document.body.style.overflow = "hidden";
@@ -83,10 +101,9 @@ function Header() {
         end: "max",
         onUpdate: (self) => {
           const goingDown = self.direction === 1;
-          if (goingDown && self.scroll() > 160 && !menuOpenRef.current) {
+          if (goingDown && self.scroll() > 160 && !menuOpenRef.current && !header.contains(document.activeElement)) {
             hideHeader.play();
-            // the services dropdown closes together with the header
-            setServicesOpen(false);
+            setOpenDropdown(null);
           } else if (!goingDown) {
             hideHeader.reverse();
           }
@@ -142,52 +159,52 @@ function Header() {
         <nav aria-label="Main" className="hidden xl:block" data-header-item>
           <ul className="flex items-center gap-8 2xl:gap-16">
             {navLinks.map((link) =>
-              link.to === "/services" ? (
+              dropdownLinks[link.to] ? (
                 // dropdown opens on hover, and on keyboard focus so it also works without a mouse
                 <li
                   key={link.to}
                   className="relative"
-                  onMouseEnter={() => setServicesOpen(true)}
-                  onMouseLeave={() => setServicesOpen(false)}
-                  onFocus={() => setServicesOpen(true)}
+                  onMouseEnter={() => setOpenDropdown(link.to)}
+                  onMouseLeave={() => setOpenDropdown(null)}
+                  onFocus={() => setOpenDropdown(link.to)}
                   onBlur={(event) => {
-                    if (!event.currentTarget.contains(event.relatedTarget)) setServicesOpen(false);
+                    if (!event.currentTarget.contains(event.relatedTarget)) setOpenDropdown(null);
                   }}
                   onKeyDown={(event) => {
-                    if (event.key === "Escape") setServicesOpen(false);
+                    if (event.key === "Escape") { event.currentTarget.querySelector("a")?.focus(); setOpenDropdown(null); }
                   }}
                 >
                   <NavLink
                     to={link.to}
-                    aria-expanded={servicesOpen}
+                    aria-expanded={openDropdown === link.to}
                     className={(state) => `${desktopLinkClass(state)} inline-flex items-center gap-1.5`}
-                    onClick={() => setServicesOpen(false)}
+                    onClick={() => setOpenDropdown(null)}
                   >
                     {link.label}
                     <ChevronDownIcon
-                      className={`h-3.5 w-3.5 transition-transform duration-300 motion-reduce:transition-none ${servicesOpen ? "rotate-180" : ""}`}
+                      className={`h-3.5 w-3.5 transition-transform duration-300 motion-reduce:transition-none ${openDropdown === link.to ? "rotate-180" : ""}`}
                     />
                   </NavLink>
 
                   <div
                     className={`absolute left-1/2 top-full z-50 -translate-x-1/2 pt-4 transition-all duration-200 motion-reduce:transition-none ${
-                      servicesOpen ? "visible opacity-100" : "invisible opacity-0"
+                      openDropdown === link.to ? "visible opacity-100" : "invisible opacity-0"
                     }`}
                   >
                     <ul className="w-72 rounded-box border border-cream bg-white py-3 shadow-[0_16px_40px_rgba(42,37,34,0.12)]">
-                      {serviceLinks.map((service) => (
+                      {dropdownLinks[link.to].map((service) => (
                         <li key={service.to}>
-                          <NavLink
+                          <Link
                             to={service.to}
                             // closes the dropdown and drops focus, so it does not stay open after choosing a service
                             onClick={(event) => {
-                              setServicesOpen(false);
+                              setOpenDropdown(null);
                               event.currentTarget.blur();
                             }}
                             className="block px-5 py-2.5 text-ui text-body transition-colors hover:bg-cream hover:text-ink focus-visible:bg-cream focus-visible:text-ink"
                           >
                             {service.title}
-                          </NavLink>
+                          </Link>
                         </li>
                       ))}
                     </ul>
@@ -215,7 +232,10 @@ function Header() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() => {
+              if (menuOpen) closeMenu();
+              else setMenuOpen(true);
+            }}
             data-header-item
           >
             {menuOpen ? <CloseIcon /> : <MenuIcon />}
@@ -233,23 +253,30 @@ function Header() {
             <ul>
               {navLinks.map((link) => (
                 <li key={link.to} data-menu-item className="border-b border-cream last:border-b-0">
-                  <NavLink
-                    to={link.to}
-                    end={link.to === "/"}
-                    className={mobileLinkClass}
-                    onClick={closeMenu}
-                  >
-                    {link.label}
-                  </NavLink>
-
-                  {/* on mobile the services are listed under Services, since there is no hover on touch screens */}
-                  {link.to === "/services" && (
-                    <ul className="pb-3 pl-4">
-                      {serviceLinks.map((service) => (
-                        <li key={service.to}>
-                          <NavLink to={service.to} className="block py-2 text-small text-body hover:text-ink" onClick={closeMenu}>
-                            {service.title}
-                          </NavLink>
+                  <div className="flex items-center justify-between gap-2">
+                    <NavLink to={link.to} end={link.to === "/"} className={mobileLinkClass} onClick={closeMenu}>
+                      {link.label}
+                    </NavLink>
+                    {dropdownLinks[link.to] && (
+                      <button
+                        type="button"
+                        aria-label={mobileDropdownLabels[link.to]}
+                        aria-expanded={mobileDropdown === link.to}
+                        aria-controls={`mobile-${link.to.slice(1)}-links`}
+                        onClick={() => setMobileDropdown((open) => open === link.to ? null : link.to)}
+                        className="grid h-11 w-11 place-items-center rounded-box hover:bg-cream"
+                      >
+                        <ChevronDownIcon className={`h-4 w-4 ${mobileDropdown === link.to ? "rotate-180" : ""}`} />
+                      </button>
+                    )}
+                  </div>
+                  {dropdownLinks[link.to] && (
+                    <ul id={`mobile-${link.to.slice(1)}-links`} hidden={mobileDropdown !== link.to} className="pb-3 pl-4">
+                      {dropdownLinks[link.to].map((entry) => (
+                        <li key={entry.to}>
+                          <Link to={entry.to} className="block py-2 text-small text-body hover:text-ink" onClick={closeMenu}>
+                            {entry.title}
+                          </Link>
                         </li>
                       ))}
                     </ul>

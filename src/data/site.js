@@ -4,13 +4,12 @@ export const siteInfo = {
   phone: "020 4568 1751",
   phoneLink: "tel:+442045681751",
   // WhatsApp number, used by the floating button and the contact page
-  whatsapp: "+44 7854 147292",
-  whatsappLink: "https://wa.me/447854147292",
+  whatsapp: "+44 204 568 1751",
+  whatsappLink: "https://wa.me/442045681751",
   email: "enquiries@loughtonprivategp.co.uk",
   // shown in the footer, days not listed here are closed
   openingHours: [
     { day: "Monday", time: "9am – 1pm" },
-    { day: "Tuesday", time: "2.30pm – 6.30pm" },
     { day: "Wednesday", time: "2.30pm – 6.30pm" },
     { day: "Thursday", time: "2.30pm – 6.30pm" },
     { day: "Friday", time: "2.30pm – 6.30pm" },
@@ -32,6 +31,7 @@ export const siteInfo = {
 export const navLinks = [
   { label: "Our Team", to: "/our-team" },
   { label: "Services", to: "/services" },
+  { label: "Pricing", to: "/pricing" },
   { label: "Booking", to: "/booking" },
   { label: "About Us", to: "/about" },
   { label: "Contact", to: "/contact" },

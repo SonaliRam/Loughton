@@ -5,6 +5,7 @@ import About from "./pages/About";
 import OurTeam from "./pages/OurTeam";
 import Services from "./pages/Services";
 import Booking from "./pages/Booking";
+import Pricing from "./pages/Pricing";
 import Faq from "./pages/Faq";
 import Contact from "./pages/Contact";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
@@ -21,6 +22,7 @@ function App() {
         <Route path="about" element={<About />} />
         <Route path="our-team" element={<OurTeam />} />
         <Route path="services" element={<Services />} />
+        <Route path="pricing" element={<Pricing />} />
         <Route path="booking" element={<Booking />} />
         <Route path="faqs" element={<Faq />} />
         <Route path="contact" element={<Contact />} />

@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { teamDoctors } from "../../data/team";
 import { gsap } from "../../lib/gsap";
 import ImageSize from "../ui/ImageSize";
@@ -32,14 +33,15 @@ function splitName(name) {
 }
 
 // the doctors section: a stack of portraits that opens into a large profile, same flow as the reference design
-function TeamDoctors() {
+function TeamDoctors({ doctorIndex = -1 }) {
+  const navigate = useNavigate();
   const sectionRef = useRef(null);
   const stackRef = useRef(null);
   const profileRef = useRef(null);
   const firstRender = useRef(true);
   const lastActive = useRef(0);
-  const [active, setActive] = useState(0);
-  const [view, setView] = useState("slider");
+  const [active, setActive] = useState(Math.max(doctorIndex, 0));
+  const [view, setView] = useState(doctorIndex >= 0 ? "profile" : "slider");
   const { items } = teamDoctors;
   const total = items.length;
   const doctor = items[active];
@@ -47,10 +49,14 @@ function TeamDoctors() {
   const slotOf = (index, current) => (index - current + total) % total;
   const go = (step) => setActive((current) => (current + step + total) % total);
   const openProfile = () => setView("profile");
-  const closeProfile = () => setView("slider");
+  const closeProfile = useCallback(() => {
+    if (doctorIndex >= 0) navigate("/our-team#doctors", { replace: true });
+    else setView("slider");
+  }, [doctorIndex, navigate]);
 
   // entrance animation of the slider when the section scrolls into view
   useLayoutEffect(() => {
+    if (doctorIndex >= 0) return undefined;
     const mm = gsap.matchMedia(sectionRef.current);
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -61,7 +67,7 @@ function TeamDoctors() {
     });
 
     return () => mm.revert();
-  }, []);
+  }, [doctorIndex]);
 
   // place the portraits, and animate the move when the doctor changes
   useLayoutEffect(() => {
@@ -97,19 +103,22 @@ function TeamDoctors() {
     if (view !== "profile") return undefined;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduced) {
+    const reveal = !reduced && doctorIndex < 0 ? gsap.context(() => {
       gsap.from("[data-profile-item]", { y: 40, opacity: 0, duration: 0.9, ease: "power3.out", stagger: 0.1 });
       gsap.from("[data-profile-photo]", { clipPath: "inset(0 100% 0 0)", duration: 1.1, ease: "power3.inOut" });
-    }
+    }, sectionRef.current) : null;
     profileRef.current?.focus({ preventScroll: true });
-    sectionRef.current?.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+    if (doctorIndex < 0) sectionRef.current?.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
 
     const onKey = (event) => {
       if (event.key === "Escape") closeProfile();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [view]);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      reveal?.revert();
+    };
+  }, [closeProfile, doctorIndex, view]);
 
   // the stack fades in again when the profile is closed
   useEffect(() => {
@@ -121,7 +130,7 @@ function TeamDoctors() {
   const { first, rest } = splitName(doctor.name);
 
   return (
-    <section ref={sectionRef} aria-labelledby="doctors-heading" className="section-space overflow-hidden bg-white">
+    <section id="doctors" ref={sectionRef} aria-labelledby="doctors-heading" className="section-space scroll-mt-24 overflow-hidden bg-white xl:scroll-mt-32">
       <div className="page-width-small">
         {view === "slider" ? (
           <div className="grid gap-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-8 lg:gap-y-10">
@@ -198,7 +207,7 @@ function TeamDoctors() {
                   </li>
                 ))}
               </ul>
-              <h2 id="doctors-heading" ref={profileRef} tabIndex={-1} data-profile-item className="mt-5 font-heading text-4xl leading-tight text-ink outline-none md:text-6xl xl:text-7xl">
+              <h2 id="doctors-heading" ref={profileRef} tabIndex={-1} data-profile-item className="mt-5 scroll-mt-28 font-heading text-4xl leading-tight text-ink outline-none md:text-6xl xl:scroll-mt-36 xl:text-7xl">
                 <span className="italic text-tan">{first}</span> {rest}
               </h2>
             </div>
