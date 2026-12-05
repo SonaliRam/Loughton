@@ -15,8 +15,8 @@ export const pricingGroups = [
     title: "Health checks",
     rows: [
       { name: "Core health check", service: "preventive-health-checks", duration: "45 min", fee: "£360" },
-      { name: "Well Man health screen", service: "preventive-health-checks", duration: "60 min", fee: "£499" },
-      { name: "Well Woman health screen", service: "preventive-health-checks", duration: "60 min", fee: "£499" },
+      { name: "Well Man health check", service: "preventive-health-checks", duration: "60 min", fee: "£560" },
+      { name: "Well Woman health check", service: "preventive-health-checks", duration: "60 min", fee: "£560" },
     ],
   },
   {
@@ -25,7 +25,7 @@ export const pricingGroups = [
     rows: [
       { name: "Initial consultation", service: "weight-management", duration: "45 min", fee: "£150" },
       { name: "Initial consultation with blood tests", service: "weight-management", duration: "60 min", fee: "£270" },
-      { name: "Weight management follow-up", service: "weight-management", duration: "20 min", fee: "£90" },
+      { name: "Weight management follow-up", service: "weight-management", duration: "20 min", fee: "£80" },
     ],
   },
   {
@@ -50,7 +50,7 @@ export const pricingGroups = [
     id: "home-visits",
     title: "Home visits",
     rows: [
-      { name: "Home visit within three miles", service: "home-visits", fee: "From £250", note: "Depending on location" },
+      { name: "Home visit within one mile", service: "home-visits", duration: "30 min", fee: "From £250", note: "Depending on location" },
     ],
   },
 ];

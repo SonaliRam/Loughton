@@ -1,5 +1,6 @@
 import Reviews from "../components/sections/Reviews";
 import ServiceBloodTests from "../components/sections/ServiceBloodTests";
+import ServiceHealthChecks from "../components/sections/ServiceHealthChecks";
 import ServiceCta from "../components/sections/ServiceCta";
 import ServicesBanner from "../components/sections/ServicesBanner";
 import ServiceSplit from "../components/sections/ServiceSplit";
@@ -24,6 +25,7 @@ function Services() {
       <ServiceTicker />
       <ServiceSplit service={getSplit("gp-consultations")} />
       <ServiceSplit service={getSplit("preventive-health-checks")} />
+      <ServiceHealthChecks />
       <ServiceBloodTests />
       <ServiceSquare service={diagnostics} />
       <ServiceTeleconsultations />

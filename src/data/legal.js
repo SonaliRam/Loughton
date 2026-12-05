@@ -1115,7 +1115,7 @@ export const cancellationPolicy = {
   "title": "Cancellation Policy",
   "intro": [
     "At Loughton Private GP, we understand that plans can change and that patients may occasionally need to cancel or rearrange their appointments.",
-    "We aim to provide accessible, timely and personalised healthcare to all our patients. As appointment times are reserved specifically for each patient, we kindly ask that you give us as much notice as possible if you are unable to attend.",
+    "We aim to provide accessible, timely and personalised healthcare to all our patients. As appointment times are reserved specifically for each patient, we ask that you give us as much notice as possible if you are unable to attend.",
     "Please read our cancellation policy below before booking an appointment."
   ],
   "sections": [
@@ -1128,88 +1128,89 @@ export const cancellationPolicy = {
         },
         {
           "type": "paragraph",
-          "text": "We request a minimum of 24 hours notice for all appointment cancellations or changes."
+          "text": "We require a minimum of 24 hours’ notice for all appointment cancellations or changes."
         },
         {
           "type": "paragraph",
-          "text": "You can cancel or rearrange your appointment by contacting the clinic directly through our designated contact channels."
+          "text": "Appointments cancelled or rearranged with more than 24 hours’ notice are free of charge, and any pre-payment or deposit will be refunded in full."
         },
         {
           "type": "paragraph",
-          "text": "Where possible, we will do our best to offer an alternative appointment that suits your availability."
+          "text": "You can cancel or rearrange your appointment by contacting the clinic directly by phone, WhatsApp or email."
         }
       ]
     },
     {
-      "title": "2. Late Cancellations",
+      "title": "2. Pre-payments and Deposits",
       "content": [
         {
           "type": "paragraph",
-          "text": "Cancellations made with less than 24 hours notice may be subject to a cancellation fee."
+          "text": "To secure an appointment, we may ask for a pre-payment or deposit at the time of booking. For new patients, this may be up to the full standard appointment fee."
         },
         {
           "type": "paragraph",
-          "text": "This is because appointment slots are reserved for individual patients, and short-notice cancellations may prevent us from offering that time to someone else who needs medical attention."
-        },
-        {
-          "type": "paragraph",
-          "text": "Any applicable cancellation charges will be communicated to patients at the time of booking."
+          "text": "Any remaining balance, including the cost of medication, tests, investigations or procedures, is payable at the end of your appointment."
         }
       ]
     },
     {
-      "title": "3. Missed Appointments (DNA – Did Not Attend)",
+      "title": "3. Late Cancellations",
       "content": [
         {
           "type": "paragraph",
-          "text": "If you do not attend your scheduled appointment without informing us in advance, this will be recorded as a missed appointment."
+          "text": "Cancellations or changes made with less than 24 hours’ notice will be charged the full appointment fee."
         },
         {
           "type": "paragraph",
-          "text": "Missed appointments may be charged at the full appointment fee."
-        },
-        {
-          "type": "paragraph",
-          "text": "If you are unable to attend due to an unexpected emergency or exceptional circumstances, please contact the clinic as soon as possible. We will consider such situations on an individual basis."
+          "text": "Appointment slots are reserved for individual patients, and short-notice cancellations prevent us from offering that time to someone else who needs medical attention."
         }
       ]
     },
     {
-      "title": "4. Late Arrivals",
+      "title": "4. Missed Appointments (DNA – Did Not Attend)",
       "content": [
         {
           "type": "paragraph",
-          "text": "We understand that delays can happen. However, we kindly ask patients to arrive on time for their scheduled appointments."
+          "text": "If you do not attend your appointment without informing us in advance, this will be recorded as a missed appointment."
         },
         {
           "type": "paragraph",
-          "text": "If you arrive late, your consultation may need to be shortened to avoid affecting other patients’ appointments."
-        },
-        {
-          "type": "paragraph",
-          "text": "If you arrive significantly late, we may need to rearrange your appointment. Any applicable cancellation or rearrangement charges will be explained to you."
+          "text": "Missed appointments will be charged the full appointment fee and are non-refundable."
         }
       ]
     },
     {
-      "title": "5. Refund Policy",
+      "title": "5. Late Arrivals",
       "content": [
         {
           "type": "paragraph",
-          "text": "Where an appointment has been paid for in advance and is cancelled within the required notice period, any applicable refund will be processed using the original payment method."
+          "text": "Please arrive on time for your appointment. If you arrive late, your consultation may need to be shortened so that other patients’ appointments are not affected."
         },
         {
           "type": "paragraph",
-          "text": "For late cancellations and missed appointments, cancellation charges may apply in accordance with this policy."
-        },
-        {
-          "type": "paragraph",
-          "text": "Refunds for services involving investigations, blood tests, procedures or other third-party costs will be considered individually, depending on whether the service has already been provided or costs have already been incurred."
+          "text": "If you arrive more than 15 minutes late without prior agreement, and your doctor is unable to see you without delaying the next patient, this will be treated as a missed appointment and charged the full appointment fee."
         }
       ]
     },
     {
-      "title": "6. Specialist Appointments and Procedures",
+      "title": "6. Refund Policy",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Eligible refunds will be made to the original payment card and processed within 7 days of your request. Your bank may take up to 10 working days for the refund to appear."
+        },
+        {
+          "type": "paragraph",
+          "text": "Late cancellations and missed appointments are not eligible for a refund."
+        },
+        {
+          "type": "paragraph",
+          "text": "Medication, tests, investigations, procedures or treatments cannot be refunded once they have been provided or dispensed. Laboratory, imaging or other third-party costs already incurred are also non-refundable."
+        }
+      ]
+    },
+    {
+      "title": "7. Specialist Appointments and Procedures",
       "content": [
         {
           "type": "paragraph",
@@ -1240,7 +1241,7 @@ export const cancellationPolicy = {
       ]
     },
     {
-      "title": "7. Appointments Cancelled by the Clinic",
+      "title": "8. Appointments Cancelled by the Clinic",
       "content": [
         {
           "type": "paragraph",
@@ -1257,7 +1258,7 @@ export const cancellationPolicy = {
       ]
     },
     {
-      "title": "8. Exceptional Circumstances",
+      "title": "9. Exceptional Circumstances",
       "content": [
         {
           "type": "paragraph",
@@ -1270,7 +1271,7 @@ export const cancellationPolicy = {
       ]
     },
     {
-      "title": "9. Contact Us",
+      "title": "10. Contact Us",
       "content": [
         {
           "type": "paragraph",

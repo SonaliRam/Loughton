@@ -6,7 +6,7 @@ import ImageSize from "../ui/ImageSize";
 
 // one service: an image on one side and the text on the other. flip puts the text first
 function ServiceSplit({ service }) {
-  const { id, number, title, pill, paragraphs, quote, paragraphsAfter = [], chips, flip, image } = service;
+  const { id, number, title, pill, paragraphs, quote, paragraphsAfter = [], chips, flip, image, dark } = service;
   const sectionRef = useRef(null);
 
   useLayoutEffect(() => {
@@ -108,7 +108,7 @@ function ServiceSplit({ service }) {
       ref={sectionRef}
       id={id}
       aria-labelledby={`${id}-heading`}
-      className="scroll-mt-24 bg-white service-section xl:scroll-mt-32"
+      className={`scroll-mt-24 service-section xl:scroll-mt-32 ${dark ? "bg-[#231e1b]" : "bg-white"}`}
     >
       <div
         className={`page-width-small grid gap-8 md:items-start md:gap-16 xl:gap-24 ${
@@ -134,7 +134,7 @@ function ServiceSplit({ service }) {
             {number} / Service
           </p>
 
-          <h2 id={`${id}-heading`} data-split="title">
+          <h2 id={`${id}-heading`} data-split="title" className={dark ? "!text-white" : ""}>
             {title.split(" ").map((word, index) => (
               <span key={`${word}-${index}`} className="inline-block overflow-hidden align-bottom">
                 <span data-split="word" className="inline-block">
@@ -153,7 +153,7 @@ function ServiceSplit({ service }) {
 
           <div className="mt-7 space-y-4">
             {paragraphs.map((text) => (
-              <p key={text.slice(0, 24)} data-split="text" className="text-muted">
+              <p key={text.slice(0, 24)} data-split="text" className={dark ? "!text-[#c9bdad]" : "text-muted"}>
                 {text}
               </p>
             ))}
@@ -179,7 +179,7 @@ function ServiceSplit({ service }) {
               <li
                 key={chip}
                 data-split="chip"
-                className="rounded-box border border-tan/60 px-3.5 py-1 text-small text-muted"
+                className={`rounded-box border px-3.5 py-1 text-small ${dark ? "border-tan/50 !text-[#d8cbb9]" : "border-tan/60 text-muted"}`}
               >
                 {chip}
               </li>

@@ -70,7 +70,7 @@ function ContactOptions() {
           {contactIntro.text}
         </p>
       </div>
-      <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:mt-14 xl:grid-cols-4 xl:gap-6">
+      <ul id="contact-details" className="mt-10 scroll-mt-32 grid gap-5 sm:grid-cols-2 xl:mt-14 xl:grid-cols-4 xl:gap-6">
         {options.map((option) => (
           <li key={option.title} data-reveal>
             {option.to ? (
@@ -85,6 +85,22 @@ function ContactOptions() {
           </li>
         ))}
       </ul>
+
+      {/* opening hours table under the contact cards, the navbar dropdown links here */}
+      <div id="opening-hours" data-reveal className="mx-auto mt-12 max-w-[32rem] scroll-mt-32 xl:mt-16">
+        <h2 className="text-center text-xl">Opening hours</h2>
+        <table className="mt-5 w-full text-left text-small">
+          <caption className="sr-only">Clinic opening hours</caption>
+          <tbody>
+            {(siteInfo.openingHours || []).map((item) => (
+              <tr key={item.day} className="border-b border-cream last:border-b-0">
+                <th scope="row" className="py-3 pr-6 font-normal text-muted">{item.day}</th>
+                <td className="py-3 text-right text-ink">{item.time}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
   );
 }

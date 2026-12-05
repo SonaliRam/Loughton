@@ -5,7 +5,7 @@ import { teleconsultations } from "../../data/servicePage";
 import ImagePlaceholder from "../ui/ImagePlaceholder";
 import ImageSize from "../ui/ImageSize";
 
-// service 08: dark section, text on the left and a rectangle image that rises and straightens
+// light section, text on the left and a rectangle image that rises and straightens
 function ServiceTeleconsultations() {
   const { id, number, title, pill, paragraphs, chips, image } =
     teleconsultations;
@@ -76,13 +76,13 @@ function ServiceTeleconsultations() {
       ref={sectionRef}
       id={id}
       aria-labelledby={`${id}-heading`}
-      className="scroll-mt-24 overflow-clip bg-[#231e1b] service-section xl:scroll-mt-32"
+      className="scroll-mt-24 overflow-clip bg-white service-section xl:scroll-mt-32"
     >
       <div className="page-width-small grid items-center gap-12 md:grid-cols-2 md:gap-16 xl:gap-20">
         <div>
           <p className="label mb-5">{number} / Service</p>
 
-          <h2 id={`${id}-heading`} data-tele="title" className="!text-white">
+          <h2 id={`${id}-heading`} data-tele="title">
             {title.split(" ").map((word, index) => (
               <span
                 key={`${word}-${index}`}
@@ -107,7 +107,7 @@ function ServiceTeleconsultations() {
               <p
                 key={text.slice(0, 24)}
                 data-tele="text"
-                className="!text-[#c9bdad]"
+                className="text-muted"
               >
                 {text}
               </p>
@@ -118,7 +118,7 @@ function ServiceTeleconsultations() {
             {chips.map((chip) => (
               <li
                 key={chip}
-                className="rounded-box border border-tan/50 px-3.5 py-1 text-small !text-[#d8cbb9]"
+                className="rounded-box border border-tan/60 px-3.5 py-1 text-small text-muted"
               >
                 {chip}
               </li>

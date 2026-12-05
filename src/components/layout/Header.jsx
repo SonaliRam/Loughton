@@ -4,10 +4,21 @@ import { gsap, ScrollTrigger } from "../../lib/gsap";
 import { navLinks } from "../../data/site";
 import { teamDoctors } from "../../data/team";
 import { pricingGroups } from "../../data/pricing";
+import { bookingOptions, bookingPageLinks } from "../../data/booking";
 import { mainServices, moreServices } from "../../data/services";
 import Logo from "../ui/Logo";
 import Button from "../ui/Button";
 import { ChevronDownIcon, CloseIcon, MenuIcon } from "../ui/Icons";
+
+// capitalises each word for the dropdown labels, small joining words stay lowercase
+const smallWords = ["and", "or", "of", "the", "with", "to", "in", "on"];
+const toTitleCase = (text) =>
+  text
+    .split(" ")
+    .map((word, index) =>
+      index > 0 && smallWords.includes(word) ? word : word.charAt(0).toUpperCase() + word.slice(1)
+    )
+    .join(" ");
 
 const dropdownLinks = {
   "/services": [...mainServices, ...moreServices],
@@ -15,13 +26,21 @@ const dropdownLinks = {
     title: name,
     to: `/our-team?doctor=${id}#doctors-heading`,
   })),
-  "/pricing": pricingGroups.map(({ id, title }) => ({ title, to: `/pricing#${id}` })),
+  "/pricing": pricingGroups.map(({ id, title }) => ({ title: toTitleCase(title), to: `/pricing#${id}` })),
+  "/booking": bookingOptions.map(({ id, title }) => ({ title, to: bookingPageLinks[id] })),
+  // both links go to sections on the Contact page
+  "/contact": [
+    { title: "Contact Details", to: "/contact#contact-details" },
+    { title: "Opening Hours", to: "/contact#opening-hours" },
+  ],
 };
 
 const mobileDropdownLabels = {
   "/services": "Services categories",
   "/our-team": "Our Team profiles",
   "/pricing": "Pricing categories",
+  "/booking": "Booking options",
+  "/contact": "Contact details",
 };
 
 const desktopLinkClass = ({ isActive }) =>

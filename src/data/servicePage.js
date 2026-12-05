@@ -57,16 +57,15 @@ export const serviceSplits = [
     title: "Preventive Health Checks",
     pill: "From £360",
     paragraphs: [
-      "Prevention is at the heart of how we practise medicine. Rather than waiting for symptoms to appear, our health checks are designed to catch potential issues early and build a genuine, evidence-based picture of your current health, covering everything from cardiovascular risk to lifestyle factors that affect long-term wellbeing.",
-      "Your initial consultation covers a detailed history and examination, with bloods and further checks arranged as needed. At your follow-up, your GP will talk you through the results and agree a personalised plan with you, whether that’s lifestyle changes, ongoing monitoring, or referral for specialist input.",
-      "We recommend these checks not just for those with existing concerns, but as a proactive step for anyone wanting genuine peace of mind about their health. Many issues, from raised cholesterol to early signs of hypertension, show no symptoms at all until they’ve progressed, which is exactly why a structured, unhurried check matters.",
-      "Our Core health check is £360 for 45 minutes, and our Well Man and Well Woman health screens are £499 for 60 minutes.",
+      "Prevention is at the heart of how we practise medicine. Our GP-led health checks are designed to identify potential health concerns early, assess individual risk factors and provide a comprehensive, evidence-based understanding of your health. From cardiovascular health to lifestyle and long-term wellbeing, we take a proactive, personalised approach to help you make informed decisions about your health, both now and in the future.",
     ],
     chips: [
-      "Prevention-first approach",
-      "Lifestyle review",
-      "Personalised health plan",
+      "Core Health Check £360",
+      "Well Man / Well Woman £560",
+      "Results follow-up included",
     ],
+    // dark background so this section stands out on the Services page
+    dark: true,
     flip: true,
     image: preventiveHealthPageImage,
   },
@@ -77,15 +76,15 @@ export const serviceSplits = [
     title: "Weight Management",
     pill: "From £150",
     paragraphs: [
-      "Our doctor-led weight management service includes clinical assessment, body composition review and personalised planning. Initial consultations are £150 for 45 minutes, or £270 for 60 minutes including blood tests, with 20-minute follow-ups at £90. Medication costs are confirmed separately.",
+      "Our doctor-led weight management service includes clinical assessment, body composition review and personalised planning. Medication costs are confirmed separately.",
       "Sustainable weight management starts with understanding what’s actually driving the numbers, not just prescribing a quick fix. Your initial consultation includes a full clinical assessment. The 60-minute option includes blood tests.",
       "At your follow-up, your GP will review your results and agree a structured, personalised plan together, whether that involves lifestyle changes, medical treatment, or a combination of both, with ongoing support as your journey progresses.",
       "We take a whole-person approach rather than focusing on the number on the scale alone, considering factors such as sleep, stress, hormonal health and existing medical conditions that may be affecting your progress. Ongoing follow-up ensures your plan evolves with you, rather than being a one-off intervention.",
     ],
     chips: [
-      "45 or 60-minute initial consultation",
-      "Blood test option",
-      "20-minute follow-ups",
+      "Initial £150 / 45 min",
+      "Initial with bloods £270 / 60 min",
+      "Follow-ups £80 / 20 min",
     ],
     flip: false,
     image: weightManagementPageImage,
@@ -109,11 +108,12 @@ export const bloodTests = {
   reviewText:
     "Every result is reviewed by a doctor, not just flagged as “normal” or “abnormal”, and talked through with you so you understand what it actually means for your health. Where follow-up action is needed, we’ll agree a clear next step together.",
   diagnosticsText:
-    "We can also arrange investigations beyond standard bloods, including ECGs and other diagnostics, so that most of your assessment can happen in one place without being passed between different providers. This joined-up approach means fewer delays and a doctor who has the full picture when discussing your results with you. ECGs are £50 in addition to your initial consultation.",
+    "We can also arrange investigations beyond standard bloods, including ECGs and other diagnostics, so that most of your assessment can happen in one place without being passed between different providers. This joined-up approach means fewer delays and a doctor who has the full picture when discussing your results with you.",
   chips: [
     "GP-reviewed results",
     "Fast turnaround",
     "Venepuncture £30",
+    "ECG £50 + initial consultation",
   ],
   image: bloodTestsDesktopImage,
   mobileImage: bloodTestsMobileImage,
@@ -126,7 +126,7 @@ export const womensHealth = {
   title: "Women’s Health",
   pill: "Compassionate support",
   left: [
-    "From menstrual health, contraception and pelvic pain to menopause and postnatal wellbeing, we offer compassionate support. Dr Rai holds the British Menopause Society Certificate in Menopause Care. Menopause assessments are 45 minutes (£150), with 20-minute follow-ups (£90); women’s health appointments are 30 minutes.",
+    "From menstrual health, contraception and pelvic pain to menopause and postnatal wellbeing, we offer compassionate support. Dr Rai holds the British Menopause Society Certificate in Menopause Care.",
     "Women’s health needs change across every stage of life, and too often those conversations get rushed or overlooked. Our appointments are designed to give these topics the time and sensitivity they deserve, whether you’re navigating contraception choices, unexplained symptoms, or the impact of hormonal change.",
   ],
   right: [
@@ -134,9 +134,9 @@ export const womensHealth = {
     "We also understand that these appointments can feel deeply personal, so our approach is always unhurried, private and led by you. Whether you simply want a second opinion, a longer conversation than a routine appointment allows, or ongoing support through a particular life stage, our GPs are here to listen without judgement.",
   ],
   chips: [
-    "30-minute appointments",
-    "Compassionate, ongoing care",
-    "45-minute menopause assessments",
+    "Menopause assessment £150 / 45 min",
+    "Menopause follow-up £90 / 20 min",
+    "Women’s health 30-minute appointments",
   ],
   image: womensHealthPageImage,
 };
@@ -205,13 +205,13 @@ export const homeVisits = {
   pill: "From £250",
   left: [
     "At Loughton Private GP, we understand that attending the practice in person may not always be possible. Our home visit service allows you to receive high-quality, personalised medical care in the comfort of your own home.",
-    "We offer home visits within a 3-mile radius of our practice, subject to clinical suitability and GP availability.",
+    "We offer home visits within a 1-mile radius of our practice, subject to clinical suitability and GP availability.",
   ],
   right: [
     "During your visit, our GP can carry out a comprehensive clinical assessment, physical examination and, where appropriate, arrange blood tests, urine tests, swabs, prescriptions and onward specialist referrals.",
-    "Home visits start from £250, depending on location. Please contact us directly to discuss your requirements, location and appointment availability. Please note that our home visit service is not an emergency service. In a medical emergency, please call 999.",
+    "Please contact us directly to discuss your requirements, location and appointment availability. Please note that our home visit service is not an emergency service. In a medical emergency, please call 999.",
   ],
-  chips: ["Within 3 miles", "From £250", "Not an emergency service"],
+  chips: ["Within 1 mile", "From £250 / 30 min, depending on location", "Not an emergency service"],
   image: homeVisitsPageImage,
 };
 
@@ -222,12 +222,12 @@ export const teleconsultations = {
   title: "Teleconsultations",
   pill: "£90",
   paragraphs: [
-    "Not every appointment needs to be in person. Secure telephone and video consultations are available for follow-ups, prescription reviews and non-urgent concerns. Remote consultations are 20 minutes and priced at £90.",
+    "Not every appointment needs to be in person. Secure telephone and video consultations are available for follow-ups, prescription reviews and non-urgent concerns.",
     "We know life doesn’t always allow for an in-person visit, whether you’re at work, travelling, or simply prefer to speak from home. Our teleconsultations offer the same unhurried, personal attention as a face-to-face appointment, just delivered remotely.",
     "These appointments are ideal for reviewing progress, discussing results, renewing prescriptions, or talking through a non-urgent concern. If your GP feels an in-person examination is needed, they’ll let you know and help arrange it promptly.",
     "All remote appointments are conducted through a secure, confidential platform, giving you the same standard of privacy and care as an in-person visit. It’s a particularly convenient option for patients managing busy schedules, ongoing conditions, or those who simply feel more comfortable speaking from a familiar environment.",
   ],
-  chips: ["20-minute consultations", "Phone & video", "Ideal for follow-ups"],
+  chips: ["£90 / 20 min", "Phone & video", "Ideal for follow-ups"],
   image: teleconsultationsPageImage,
 };
 
@@ -239,4 +239,88 @@ export const serviceCta = {
   visit: "110 High Road, Loughton, IG10 4HJ",
   // put the GIF in the public folder and set its path here, for example "/cta.gif"; empty shows a placeholder
   media: "/videos/Thinking%20face%20(1).mp4",
+};
+
+// Preventive Health Checks comparison boxes and the blood profile shared by both checks
+export const healthChecks = {
+  plans: [
+    {
+      id: "core",
+      eyebrow: "Essential preventative care",
+      title: "Core Health Check",
+      tagline: "An essential insight into your health",
+      price: "£360",
+      times: ["45-minute initial consultation", "30-minute follow-up consultation"],
+      text: "A detailed assessment of your general health, designed to identify key health risks and establish a foundation for long-term wellbeing.",
+      groups: [
+        {
+          title: "What’s included:",
+          items: [
+            "Detailed medical and lifestyle assessment",
+            "Comprehensive physical examination",
+            "Extensive blood profile*",
+            "Cardiovascular risk assessment",
+            "Urine analysis",
+            "Dedicated results and follow-up consultation",
+            "Personalised health and wellbeing plan",
+          ],
+        },
+      ],
+      booking: { url: bookHealthCheck, label: "Book Core Health Check" },
+    },
+    {
+      id: "well",
+      featured: true,
+      eyebrow: "Our most comprehensive assessment",
+      title: "Well Man / Well Woman Health Check",
+      tagline: "A deeper understanding of your health",
+      price: "£560",
+      times: ["60-minute initial consultation", "30-minute follow-up consultation"],
+      text: "Our flagship health assessment, combining enhanced investigations with a targeted approach to men’s and women’s health and long-term wellbeing.",
+      groups: [
+        {
+          title: "Everything in Core, plus:",
+          items: [
+            "Extended initial GP consultation",
+            "Resting ECG – heart rhythm assessment",
+            "Body composition analysis",
+            "FIT bowel test",
+          ],
+        },
+        {
+          title: "Well Man – targeted men’s health",
+          items: [
+            "Prostate health and cancer risk assessment",
+            "PSA (Prostate-Specific Antigen) blood profiling",
+            "Testosterone blood profiling",
+            "Testicular examination",
+            "Prostate examination (if clinically indicated)",
+          ],
+        },
+        {
+          title: "Well Woman – targeted women’s health",
+          items: [
+            "Breast health assessment and examination",
+            "CA125 Ovarian Cancer Marker blood profiling",
+            "Pelvic examination (if clinically indicated)",
+          ],
+        },
+      ],
+      booking: { url: bookHealthCheck, label: "Book Well Man / Well Woman Health Check" },
+    },
+  ],
+  bloodTitle: "*Extensive blood profile – included in both health checks",
+  bloodText: "Our extensive blood profile provides valuable insights into key areas of your health.",
+  bloodProfile: [
+    { title: "Full blood count", text: "Anaemia and blood cell assessment." },
+    { title: "Cholesterol and lipid profile", text: "Total cholesterol, HDL, LDL and triglycerides." },
+    { title: "Diabetes assessment", text: "Fasting blood glucose and HbA1c." },
+    { title: "Liver function", text: "Assessment of liver health and function." },
+    { title: "Kidney function", text: "Urea, creatinine and eGFR." },
+    { title: "Thyroid function", text: "TSH and free T4." },
+    { title: "Vitamin profile", text: "Vitamin D, vitamin B12 and folate." },
+    { title: "Iron profile", text: "Iron studies and ferritin." },
+    { title: "Bone and mineral profile", text: "Bone profile, calcium and magnesium." },
+    { title: "Uric acid", text: "Uric acid levels associated with gout." },
+  ],
 };

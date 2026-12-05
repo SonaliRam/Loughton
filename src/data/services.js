@@ -75,7 +75,7 @@ export const moreServices = [
     title: "Home Visits",
     to: "/services#home-visits",
     image: homeVisitsImage,
-    text: "Personalised GP care in the comfort of your own home, within a 3-mile radius of our practice. Our GP can carry out a full assessment and, where appropriate, arrange tests, prescriptions and referrals. Home visits start from £250, depending on location.",
+    text: "Personalised GP care in the comfort of your own home, within a 1-mile radius of our practice. Our GP can carry out a full assessment and, where appropriate, arrange tests, prescriptions and referrals. Home visits start from £250, depending on location.",
   },
 ];
 
