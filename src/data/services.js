@@ -28,7 +28,7 @@ export const mainServices = [
     title: "Blood Tests & Investigations",
     to: "/services#blood-tests",
     image: bloodTestsImage,
-    text: "We offer a comprehensive range of blood tests and investigations with swift turnaround times. Results are reviewed by your GP and discussed with you personally. Venepuncture is £30, with laboratory costs for your blood tests charged separately.",
+    text: "We offer a comprehensive range of blood tests and investigations with swift turnaround times. Results are reviewed by your GP and discussed with you personally. Venepuncture is £35, with laboratory costs for your blood tests charged separately.",
   },
   {
     title: "Diagnostics",

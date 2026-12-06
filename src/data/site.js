@@ -9,12 +9,12 @@ export const siteInfo = {
   email: "enquiries@loughtonprivategp.co.uk",
   // shown in the footer, days not listed here are closed
   openingHours: [
-    { day: "Monday", time: "09:00 am – 01:00 pm" },
-    { day: "Tuesday", time: "02:30 pm – 06:30 pm" },
-    { day: "Wednesday", time: "02:30 pm – 06:30 pm" },
-    { day: "Thursday", time: "09:00 am – 06:30 pm" },
-    { day: "Friday", time: "02:30 pm – 06:30 pm" },
-    { day: "Saturday", time: "09:00 am – 12:30 pm" },
+    { day: "Monday", time: "9:00am – 1:00pm" },
+    { day: "Tuesday", time: "2:30pm – 6:30pm" },
+    { day: "Wednesday", time: "2:30pm – 6:30pm" },
+    { day: "Thursday", time: "9:00am – 6:30pm" },
+    { day: "Friday", time: "2:30pm – 6:30pm" },
+    { day: "Saturday", time: "9:00am – 12:30pm" },
   ],
   // legal details shown at the bottom of the footer
   companyNumber: "15899630",

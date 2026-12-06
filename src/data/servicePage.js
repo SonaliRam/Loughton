@@ -64,8 +64,6 @@ export const serviceSplits = [
       "Well Man / Well Woman £560",
       "Results follow-up included",
     ],
-    // dark background so this section stands out on the Services page
-    dark: true,
     flip: true,
     image: preventiveHealthPageImage,
   },
@@ -101,10 +99,10 @@ export const bloodTests = {
     "We offer a comprehensive range of blood tests and investigations with swift turnaround times. Results are reviewed by your GP and discussed with you personally.",
     "Whether you need a specific test arranged by your own GP or want a broader panel as part of a proactive check-up, we make the process quick and straightforward, with results turned around fast and no impersonal automated letters.",
   ],
-  priceFrom: 30,
-  priceTo: 30,
+  priceFrom: 35,
+  priceTo: 35,
   priceText:
-    "Venepuncture is £30, with laboratory costs for your blood tests charged separately. We arrange blood tests after an initial consultation, so only the tests that are right for your symptoms are done.",
+    "Venepuncture is £35, with laboratory costs for your blood tests charged separately. We arrange blood tests after an initial consultation, so only the tests that are right for your symptoms are done.",
   reviewText:
     "Every result is reviewed by a doctor, not just flagged as “normal” or “abnormal”, and talked through with you so you understand what it actually means for your health. Where follow-up action is needed, we’ll agree a clear next step together.",
   diagnosticsText:
@@ -112,7 +110,7 @@ export const bloodTests = {
   chips: [
     "GP-reviewed results",
     "Fast turnaround",
-    "Venepuncture £30",
+    "Venepuncture £35",
     "ECG £50 + initial consultation",
   ],
   image: bloodTestsDesktopImage,

@@ -41,7 +41,7 @@ export const pricingGroups = [
     title: "Tests and procedures",
     rows: [
       { name: "Joint injection", service: "joint-injections", duration: "30 min", fee: "£120", note: "Plus steroid injection cost" },
-      { name: "Blood sample collection (venepuncture)", service: "blood-tests", fee: "£30", note: "Plus laboratory costs" },
+      { name: "Blood sample collection (venepuncture)", service: "blood-tests", fee: "£35", note: "Plus laboratory costs" },
       { name: "ECG", service: "blood-tests", fee: "£50", note: "Plus initial consultation" },
       { name: "Private scans and imaging", service: "diagnostics", fee: "Varies by scan", note: "Separate from the GP consultation" },
     ],
