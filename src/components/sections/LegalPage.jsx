@@ -76,7 +76,7 @@ function LegalPage({ content }) {
 
         <div className="mt-10 xl:mt-14">
           {sections.map((section) => (
-            <div key={section.title} data-reveal className="border-t border-tan/50 py-8 last:border-b">
+            <div key={section.title} data-reveal className="border-t-[1.5px] border-tan/50 py-8 last:border-b-[1.5px]">
               <h2 className="text-2xl">{section.title}</h2>
               {section.content
                 ? section.content.map((block, index) => <Block key={index} block={block} />)

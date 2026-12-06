@@ -145,16 +145,17 @@ function ServiceBloodTests() {
       aria-labelledby={`${id}-heading`}
       className="scroll-mt-24 overflow-clip bg-white service-section xl:scroll-mt-32"
     >
-      <div className="page-width-small">
-        <div className="grid gap-8 md:grid-cols-2 md:items-end md:gap-16 xl:gap-20">
-          <div>
+      {/* mobile order: header, image, paragraphs, stats. the two grids become normal grids again on desktop */}
+      <div className="page-width-small flex flex-col gap-8 md:block">
+        <div className="contents md:grid md:grid-cols-2 md:items-end md:gap-16 xl:gap-20">
+          <div className="order-1">
             <p data-blood="intro" className="label mb-5">
               {number} / Service
             </p>
 
             <h2 id={`${id}-heading`} data-blood="title">
               {title.split(" ").map((word, index) => (
-                <span key={`${word}-${index}`} className="inline-block overflow-hidden align-bottom">
+                <span key={`${word}-${index}`} className="mr-[0.25em] inline-block overflow-hidden align-bottom last:mr-0">
                   <span data-blood="word" className="inline-block">
                     {word}
                     {" "}
@@ -170,7 +171,7 @@ function ServiceBloodTests() {
             </p>
           </div>
 
-          <div className="space-y-4">
+          <div className="order-3 space-y-4">
             {paragraphs.map((text) => (
               <p key={text.slice(0, 24)} data-blood="text" className="text-muted">
                 {text}
@@ -179,10 +180,10 @@ function ServiceBloodTests() {
           </div>
         </div>
 
-        <div className="mt-10 grid items-start gap-7 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-10 xl:mt-12 xl:gap-16">
+        <div className="contents md:mt-10 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-start md:gap-10 xl:mt-12 xl:gap-16">
           <div
             data-blood="image"
-            className="relative aspect-[16/10] w-full overflow-hidden rounded-box border border-tan bg-cream md:aspect-[4/3]"
+            className="relative order-2 aspect-[16/10] w-full overflow-hidden rounded-box border-[1.5px] border-tan bg-cream md:order-none md:aspect-[4/3]"
           >
             <img
               src={image}
@@ -202,7 +203,7 @@ function ServiceBloodTests() {
             ) : null}
           </div>
 
-          <div data-blood="stats" className="min-w-0">
+          <div data-blood="stats" className="order-4 -mt-2 min-w-0 md:order-none md:mt-0">
             <div data-blood="stat" className="relative grid grid-cols-[4rem_minmax(0,1fr)] items-start gap-4 py-6 xl:grid-cols-[5rem_minmax(0,1fr)] xl:gap-6">
               <i
                 data-blood="line"
@@ -255,9 +256,9 @@ function ServiceBloodTests() {
                 {diagnosticsText}
               </p>
             </div>
-            <ul className="mt-2 flex flex-wrap gap-2">
+            <ul className="mt-2 flex flex-col gap-2 md:flex-row md:flex-wrap">
               {chips.map((chip) => (
-                <li key={chip} className="rounded-box border border-tan/60 px-3.5 py-1 text-small text-muted">
+                <li key={chip} className="rounded-box border-[1.5px] border-tan/50 px-3.5 py-2 text-center text-small text-muted md:py-1">
                   {chip}
                 </li>
               ))}

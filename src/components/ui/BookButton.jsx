@@ -1,6 +1,6 @@
 import Button from "./Button";
 
-// booking button under each service on the Services page
+// booking button under each service on the Services page, full width on mobile to match the chips
 // Semble links open in a new tab, an internal page (like /contact) opens normally
 function BookButton({ booking, serviceTitle, className = "" }) {
   if (!booking) return null;
@@ -9,7 +9,7 @@ function BookButton({ booking, serviceTitle, className = "" }) {
   const isExternal = booking.url.startsWith("http");
 
   return (
-    <div className={`mt-8 ${className}`}>
+    <div className={`mt-8 [&>*]:w-full md:[&>*]:w-auto ${className}`}>
       {isExternal ? (
         <Button
           href={booking.url}

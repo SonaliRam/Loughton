@@ -17,14 +17,14 @@ function Pricing() {
         <h1 id="pricing-heading" data-reveal>
           Pricing
         </h1>
-        <p data-reveal className="text-lead mt-4 max-w-xl">
+        <p data-reveal className="text-lead mt-4">
           Compare appointment fees and durations. Select a service to learn more
           and book.
         </p>
 
         <div
           data-reveal
-          className="mt-8 overflow-hidden rounded-box border border-tan/40 md:mt-10"
+          className="mt-8 overflow-hidden rounded-box border-[1.5px] border-tan md:mt-10"
         >
           <table className="w-full table-fixed border-collapse text-left text-sm md:text-base">
             <caption className="sr-only">
@@ -53,16 +53,15 @@ function Pricing() {
                 <tr>
                   <th
                     id={id}
-                   
                     scope="rowgroup"
                     colSpan={3}
-                    className="scroll-mt-28 xl:scroll-mt-36 border-y border-tan/35 bg-cream px-3 py-2.5 font-heading font-normal text-ink sm:px-5"
+                    className="scroll-mt-28 xl:scroll-mt-36 border-y-[1.5px] border-tan/50 bg-cream px-3 py-2.5 font-heading font-normal text-ink sm:px-5"
                   >
                     {title}
                   </th>
                 </tr>
                 {rows.map(({ name, service, duration, fee, note }) => (
-                  <tr key={name} className="border-t border-tan/25 align-top">
+                  <tr key={name} className="border-t-[1.5px] border-tan/50 align-top">
                     <th
                       scope="row"
                       className="px-3 py-3.5 font-medium text-ink sm:px-5"

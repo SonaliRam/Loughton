@@ -44,7 +44,7 @@ const mobileDropdownLabels = {
 };
 
 const desktopLinkClass = ({ isActive }) =>
-  `whitespace-nowrap border-b pb-1 text-ui transition-colors ${
+  `whitespace-nowrap border-b-[1.5px] pb-1 text-ui transition-colors ${
     isActive
       ? "border-ink font-medium text-ink"
       : "border-transparent text-body hover:text-ink"
@@ -210,7 +210,7 @@ function Header() {
                       openDropdown === link.to ? "visible opacity-100" : "invisible opacity-0"
                     }`}
                   >
-                    <ul className="w-72 rounded-box border border-cream bg-white py-3 shadow-[0_16px_40px_rgba(42,37,34,0.12)]">
+                    <ul className="w-72 rounded-box border-[1.5px] border-tan bg-white py-3 shadow-[0_16px_40px_rgba(42,37,34,0.12)]">
                       {dropdownLinks[link.to].map((service) => (
                         <li key={service.to}>
                           <Link
@@ -266,12 +266,12 @@ function Header() {
         <div
           id="mobile-menu"
           ref={menuRef}
-          className="absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto border-t border-cream bg-white md:h-[calc(100dvh-6rem)] xl:hidden"
+          className="absolute inset-x-0 top-full h-[calc(100dvh-5rem)] overflow-y-auto border-t-[1.5px] border-tan/50 bg-white md:h-[calc(100dvh-6rem)] xl:hidden"
         >
           <nav aria-label="Mobile" className="page-width-small py-4">
             <ul>
               {navLinks.map((link) => (
-                <li key={link.to} data-menu-item className="border-b border-cream last:border-b-0">
+                <li key={link.to} data-menu-item className="border-b-[1.5px] border-tan/50 last:border-b-0">
                   <div className="flex items-center justify-between gap-2">
                     <NavLink to={link.to} end={link.to === "/"} className={mobileLinkClass} onClick={closeMenu}>
                       {link.label}

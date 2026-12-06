@@ -217,7 +217,7 @@ function AboutStory() {
             </div>
             <p
               data-story-card="right"
-              className={`${cardClass} border border-tan lg:left-[55%] lg:top-[16%] lg:w-[33%]`}
+              className={`${cardClass} border-[1.5px] border-tan lg:left-[55%] lg:top-[16%] lg:w-[33%]`}
             >
               {paragraphs[1]}
             </p>
@@ -254,7 +254,7 @@ function AboutStory() {
             </div>
             <p
               data-story-card="left"
-              className={`${cardClass} border border-tan lg:left-[8%] lg:top-[38%] lg:w-[34%]`}
+              className={`${cardClass} border-[1.5px] border-tan lg:left-[8%] lg:top-[38%] lg:w-[34%]`}
             >
               {paragraphs[2]}
             </p>

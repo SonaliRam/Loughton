@@ -14,9 +14,9 @@ const slots = [
 ];
 
 const arrowClass =
-  "grid h-12 w-12 place-items-center rounded-full border-2 border-ink text-ink transition-colors duration-300 hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:h-14 md:w-14";
+  "grid h-12 w-12 place-items-center rounded-full border-[1.5px] border-ink text-ink transition-colors duration-300 hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:h-14 md:w-14";
 
-const pillClass = "text-ui rounded-full border border-tan px-4 py-1 text-muted";
+const pillClass = "text-ui rounded-full border-[1.5px] border-tan px-4 py-1 text-muted";
 
 function Arrow({ direction }) {
   return (
@@ -216,7 +216,7 @@ function TeamDoctors({ doctorIndex = -1 }) {
               type="button"
               data-profile-item
               onClick={closeProfile}
-              className="text-ui mt-10 inline-flex items-center gap-2 rounded-full border border-ink px-5 py-2 text-ink transition-colors duration-300 hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              className="text-ui mt-10 inline-flex items-center gap-2 rounded-full border-[1.5px] border-ink px-5 py-2 text-ink transition-colors duration-300 hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               <span aria-hidden="true">←</span> All doctors
             </button>

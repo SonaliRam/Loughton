@@ -98,14 +98,14 @@ function ServiceWomensHealth({ service = womensHealth }) {
       className="scroll-mt-24 overflow-x-clip bg-white service-section xl:scroll-mt-32"
     >
       <div className="page-width-small">
-        <div className="mx-auto mb-12 max-w-3xl text-center lg:mb-16">
+        <div className="mx-auto mb-8 max-w-3xl md:mb-12 md:text-center lg:mb-16">
           <p data-womens="intro" className="label mb-5">
             {number} / Service
           </p>
 
           <h2 id={`${id}-heading`} data-womens="title">
             {title.split(" ").map((word, index) => (
-              <span key={`${word}-${index}`} className="inline-block overflow-hidden align-bottom">
+              <span key={`${word}-${index}`} className="mr-[0.25em] inline-block overflow-hidden align-bottom last:mr-0">
                 <span data-womens="word" className="inline-block">
                   {word}
                   {" "}
@@ -133,7 +133,7 @@ function ServiceWomensHealth({ service = womensHealth }) {
           <div className="order-1 mx-auto w-full max-w-[380px] lg:order-2 lg:max-w-none">
             <div
               data-womens="image"
-              className="relative aspect-[3/4] w-full overflow-hidden rounded-box border border-tan bg-cream"
+              className="relative aspect-[3/4] w-full overflow-hidden rounded-box border-[1.5px] border-tan bg-cream"
             >
               {image ? <ImagePlaceholder src={image} alt="" className="object-cover" /> : <ImageSize sizes={[{ device: "All devices", size: "780 × 1040 px" }]} />}
             </div>
@@ -148,12 +148,12 @@ function ServiceWomensHealth({ service = womensHealth }) {
           </div>
         </div>
 
-        <ul data-womens="chips" className="mt-10 flex flex-wrap justify-center gap-2">
+        <ul data-womens="chips" className="mt-10 flex flex-col gap-2 md:flex-row md:flex-wrap md:justify-center">
           {chips.map((chip) => (
             <li
               key={chip}
               data-womens="chip"
-              className="rounded-box border border-tan/60 px-3.5 py-1 text-small text-muted"
+              className="rounded-box border-[1.5px] border-tan/50 px-3.5 py-2 text-center text-small text-muted md:py-1"
             >
               {chip}
             </li>

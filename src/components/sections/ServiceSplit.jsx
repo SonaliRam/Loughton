@@ -110,12 +110,35 @@ function ServiceSplit({ service }) {
       aria-labelledby={`${id}-heading`}
       className={`scroll-mt-24 service-section xl:scroll-mt-32 ${dark ? "bg-[#231e1b]" : "bg-white"}`}
     >
+      {/* mobile order: header, image, body. desktop: header and body share one column, the image sits beside them */}
       <div
-        className={`page-width-small grid gap-8 md:items-start md:gap-16 xl:gap-24 ${
+        className={`page-width-small grid gap-8 md:grid-rows-[auto_1fr] md:items-start md:gap-x-16 md:gap-y-0 xl:gap-x-24 ${
           flip ? "md:grid-cols-2 xl:grid-cols-[7fr_5fr]" : "md:grid-cols-2 xl:grid-cols-[5fr_7fr]"
         }`}
       >
-        <div className={`md:sticky md:top-32 ${flip ? "md:order-2" : ""}`}>
+        <div className={`md:row-start-1 ${flip ? "md:col-start-1" : "md:col-start-2"}`}>
+          <p data-split="intro" className="label mb-5">
+            {number} / Service
+          </p>
+
+          <h2 id={`${id}-heading`} data-split="title" className={dark ? "!text-white" : ""}>
+            {title.split(" ").map((word, index) => (
+              <span key={`${word}-${index}`} className="mr-[0.25em] inline-block overflow-hidden align-bottom last:mr-0">
+                <span data-split="word" className="inline-block">
+                  {word}
+                </span>
+              </span>
+            ))}
+          </h2>
+
+          <p data-split="intro" className="mt-4">
+            <span className="inline-block rounded-box bg-tan px-4 py-1 text-small text-white">
+              {pill}
+            </span>
+          </p>
+        </div>
+
+        <div className={`md:sticky md:top-32 md:row-span-2 md:row-start-1 md:self-start ${flip ? "md:col-start-2" : "md:col-start-1"}`}>
           <div
             data-split="frame"
             className="service-image"
@@ -129,29 +152,8 @@ function ServiceSplit({ service }) {
           </div>
         </div>
 
-        <div className={flip ? "md:order-1" : ""}>
-          <p data-split="intro" className="label mb-5">
-            {number} / Service
-          </p>
-
-          <h2 id={`${id}-heading`} data-split="title" className={dark ? "!text-white" : ""}>
-            {title.split(" ").map((word, index) => (
-              <span key={`${word}-${index}`} className="inline-block overflow-hidden align-bottom">
-                <span data-split="word" className="inline-block">
-                  {word}
-                  {" "}
-                </span>
-              </span>
-            ))}
-          </h2>
-
-          <p data-split="intro" className="mt-4">
-            <span className="inline-block rounded-box bg-tan px-4 py-1 text-small text-white">
-              {pill}
-            </span>
-          </p>
-
-          <div className="mt-7 space-y-4">
+        <div className={`md:row-start-2 ${flip ? "md:col-start-1" : "md:col-start-2"}`}>
+          <div className="space-y-4 md:mt-7">
             {paragraphs.map((text) => (
               <p key={text.slice(0, 24)} data-split="text" className={dark ? "!text-[#c9bdad]" : "text-muted"}>
                 {text}
@@ -161,7 +163,7 @@ function ServiceSplit({ service }) {
             {quote ? (
               <blockquote
                 data-split="text"
-                className="border-l-2 border-tan pl-5 font-heading text-xl leading-snug text-ink"
+                className="border-l-[1.5px] border-tan pl-5 font-heading text-xl leading-snug text-ink"
               >
                 {quote}
               </blockquote>
@@ -174,12 +176,12 @@ function ServiceSplit({ service }) {
             ))}
           </div>
 
-          <ul data-split="chips" className="mt-7 flex flex-wrap gap-2">
+          <ul data-split="chips" className="mt-7 flex flex-col gap-2 md:flex-row md:flex-wrap">
             {chips.map((chip) => (
               <li
                 key={chip}
                 data-split="chip"
-                className={`rounded-box border px-3.5 py-1 text-small ${dark ? "border-tan/50 !text-[#d8cbb9]" : "border-tan/60 text-muted"}`}
+                className={`rounded-box border-[1.5px] px-3.5 py-2 text-center text-small md:py-1 ${dark ? "border-tan/50 !text-[#d8cbb9]" : "border-tan/50 text-muted"}`}
               >
                 {chip}
               </li>

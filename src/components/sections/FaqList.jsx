@@ -19,7 +19,7 @@ function FaqItem({ item, id, initiallyOpen }) {
           </span>
           <span
             aria-hidden="true"
-            className={`relative h-9 w-9 shrink-0 rounded-full border border-tan transition-all duration-300 ${
+            className={`relative h-9 w-9 shrink-0 rounded-full border-[1.5px] border-tan transition-all duration-300 ${
               open ? "rotate-180 bg-tan" : ""
             }`}
           >
@@ -123,7 +123,7 @@ function FaqList() {
               type="button"
               aria-pressed={category === tab.id}
               onClick={() => setCategory(tab.id)}
-              className={`text-ui rounded-box border border-tan px-5 py-2 transition-colors duration-300 ${
+              className={`text-ui rounded-box border-[1.5px] border-tan px-5 py-2 transition-colors duration-300 ${
                 category === tab.id
                   ? "bg-tan !text-white"
                   : "text-muted hover:bg-cream"
@@ -140,7 +140,7 @@ function FaqList() {
             key={item.question}
             id={item.id}
             data-reveal
-            className="scroll-mt-36 border-t border-tan/50 last:border-b"
+            className="scroll-mt-36 border-t-[1.5px] border-tan/50 last:border-b-[1.5px]"
           >
             <FaqItem
               key={`${item.id === "fees" && hash === "#fees"}`}

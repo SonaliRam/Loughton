@@ -78,7 +78,7 @@ function ServiceHealthChecks() {
             {bloodProfile.map((item) => (
               <li
                 key={item.title}
-                className="min-w-0 break-words rounded-box border border-cream p-4 sm:p-5"
+                className="min-w-0 break-words rounded-box border-[1.5px] border-tan p-4 sm:p-5"
               >
                 <p className="font-medium text-ink">{item.title}</p>
                 <p className="mt-2 text-small text-muted">{item.text}</p>

@@ -14,7 +14,7 @@ const appointmentIcons = {
   "Menopause & Women’s Health": HeartIcon,
 };
 
-const choiceClass = "flex w-full cursor-pointer items-start gap-4 rounded-box border border-tan/55 bg-white p-4 text-left transition-colors hover:border-[#76634d] hover:bg-cream/50 sm:p-5";
+const choiceClass = "flex w-full cursor-pointer items-start gap-4 rounded-box border-[1.5px] border-tan bg-white p-4 text-left transition-colors hover:border-ink hover:bg-cream/50 sm:p-5";
 
 function BookingOptions({ preselectedAppointment }) {
   const [patientType, setPatientType] = useState(null);
@@ -32,7 +32,7 @@ function BookingOptions({ preselectedAppointment }) {
   }, [step]);
 
   return (
-    <section data-booking-form={appointment ? "" : undefined} aria-labelledby="booking-step-heading" className={appointment ? "overflow-hidden rounded-box border border-tan/40 bg-white" : undefined}>
+    <section data-booking-form={appointment ? "" : undefined} aria-labelledby="booking-step-heading" className={appointment ? "overflow-hidden rounded-box border-[1.5px] border-tan bg-white" : undefined}>
       <div className={appointment ? "px-5 pt-4 pb-4 sm:px-7" : "pb-2"}>
         <div className="mb-4 flex min-h-8 items-center justify-between gap-4">
           {step > 1 ? (
@@ -101,7 +101,7 @@ function BookingOptions({ preselectedAppointment }) {
 
       {appointment && (
         <>
-          <div className="booking-form-viewport border-y border-tan/35">
+          <div className="booking-form-viewport border-y-[1.5px] border-tan/50">
             <iframe
               title={`Semble booking for ${appointment.title}`}
               src={appointment.url}

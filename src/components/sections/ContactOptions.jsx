@@ -35,11 +35,11 @@ const options = [
   },
 ];
 const cardClass =
-  "group flex h-full flex-col rounded-box border border-tan/50 bg-white p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-tan hover:shadow-[0_18px_40px_-22px_rgba(35,30,27,0.35)] md:p-7";
+  "group flex h-full flex-col rounded-box border-[1.5px] border-tan bg-white p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-tan hover:shadow-[0_18px_40px_-22px_rgba(35,30,27,0.35)] md:p-7";
 function OptionCard({ title, text, value, icon: Icon }) {
   return (
     <>
-      <span className="mb-6 grid h-[3.25rem] w-[3.25rem] place-items-center rounded-full border border-tan text-tan transition-colors duration-300 group-hover:bg-tan group-hover:text-white">
+      <span className="mb-6 grid h-[3.25rem] w-[3.25rem] place-items-center rounded-full border-[1.5px] border-tan text-tan transition-colors duration-300 group-hover:bg-tan group-hover:text-white">
         <Icon className="h-6 w-6" />
       </span>
       <h2 className="text-xl">{title}</h2>
@@ -93,7 +93,7 @@ function ContactOptions() {
           <caption className="sr-only">Clinic opening hours</caption>
           <tbody>
             {(siteInfo.openingHours || []).map((item) => (
-              <tr key={item.day} className="border-b border-cream last:border-b-0">
+              <tr key={item.day} className="border-b-[1.5px] border-tan/50 last:border-b-0">
                 <th scope="row" className="py-3 pr-6 font-normal text-muted">{item.day}</th>
                 <td className="py-3 text-right text-ink">{item.time}</td>
               </tr>

@@ -74,7 +74,7 @@ function ServiceCta() {
             {button}
           </Button>
 
-          <dl className="mt-12 grid max-w-[34rem] gap-4 border-t border-white/30 pt-8">
+          <dl className="mt-12 grid max-w-[34rem] gap-4 border-t-[1.5px] border-white/30 pt-8">
             <div className={rowClass}>
               <dt className="label !text-white/85">Call</dt>
               <dd>

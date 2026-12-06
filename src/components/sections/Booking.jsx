@@ -81,7 +81,7 @@ function Booking() {
         <div className="booking-main min-w-0">
           <div className="booking-main-content px-5 py-10 md:px-10 md:py-14 xl:px-20 xl:py-16">
             <BookingOptions key={preselectedAppointment?.id ?? "all"} preselectedAppointment={preselectedAppointment} />
-            <div className="booking-home-visit mt-4 flex flex-col gap-3 rounded-box border border-tan/40 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="booking-home-visit mt-4 flex flex-col gap-3 rounded-box border-[1.5px] border-tan p-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="!font-body !text-lg">Home visit</h2>
                 <p className="text-small mt-1">Contact the practice to arrange a visit.</p>

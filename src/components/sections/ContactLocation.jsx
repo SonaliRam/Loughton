@@ -90,7 +90,7 @@ function ContactLocation() {
             </a>
           ) : null}
         </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-box border border-white/20 bg-white lg:aspect-auto lg:h-[26rem]">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-box border-[1.5px] border-white/20 bg-white lg:aspect-auto lg:h-[26rem]">
           <iframe
             title="Map showing Loughton Private GP, 110 High Road, Loughton"
             src={mapSrc}

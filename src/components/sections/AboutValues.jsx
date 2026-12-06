@@ -8,7 +8,7 @@ const tones = [
   "bg-[#cfc3b3] text-[#6b5d4b]",
 ];
 const arrowClass =
-  "grid h-14 w-14 place-items-center rounded-full border-2 border-ink text-ink transition-colors duration-300 hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "grid h-14 w-14 place-items-center rounded-full border-[1.5px] border-ink text-ink transition-colors duration-300 hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
 function Arrow({ direction }) {
   return (
     <svg

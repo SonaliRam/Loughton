@@ -322,7 +322,7 @@
 
   .form-control {
     width: 100%;
-    border: 1px solid rgb(176 159 137 / 0.4);
+    border: 1.5px solid rgb(176 159 137 / 0.4);
     border-radius: var(--radius-box);
     background-color: var(--clr-white);
     padding: 0.875rem 1.125rem;

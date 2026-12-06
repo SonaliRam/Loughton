@@ -10,7 +10,7 @@ function PricingPreview() {
     <section
       ref={sectionRef}
       aria-labelledby="home-pricing-heading"
-      className="border-y border-tan/30 bg-cream/60"
+      className="border-y-[1.5px] border-tan/50 bg-cream/60"
     >
       <div className="page-width-small flex flex-col items-start gap-5 py-10 sm:flex-row sm:items-center sm:justify-between md:py-14">
         <div data-reveal>

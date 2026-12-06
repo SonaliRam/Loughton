@@ -17,7 +17,7 @@ function FooterColumn({ id, title, open, onToggle, className = "", children }) {
   const listId = `footer-${id}`;
 
   return (
-    <div data-footer-col className={`border-b border-cream md:border-0 ${className}`}>
+    <div data-footer-col className={`border-b-[1.5px] border-tan/50 md:border-0 ${className}`}>
       <h2 className="md:hidden">
         <button
           type="button"
@@ -85,7 +85,7 @@ function Footer() {
   }, []);
 
   return (
-    <footer ref={footerRef} className="border-t border-cream bg-white">
+    <footer ref={footerRef} className="border-t-[1.5px] border-tan/50 bg-white">
       <div className="page-width-small grid grid-cols-1 py-12 md:grid-cols-3 md:gap-x-10 md:gap-y-8 xl:grid-cols-[1.6fr_1fr_1fr_1.3fr] xl:grid-rows-[auto_1fr] xl:gap-x-8 xl:gap-y-6 xl:py-14">
         <div data-footer-col className="mb-8 md:col-span-3 md:mb-0 xl:col-span-1 xl:col-start-1 xl:row-start-1">
           <Logo />
@@ -100,7 +100,7 @@ function Footer() {
           title="Quick Links"
           open={openColumn === "links"}
           onToggle={() => toggle("links")}
-          className="border-t md:border-t-0 xl:col-start-2 xl:row-span-2 xl:row-start-1"
+          className="border-t-[1.5px] md:border-t-0 xl:col-start-2 xl:row-span-2 xl:row-start-1"
         >
           {footerLinks.map((link) => (
             <li key={link.to}>
@@ -173,7 +173,7 @@ function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={link.label}
-                  className="grid h-[44px] w-[44px] place-items-center rounded-full border border-tan text-tan transition-colors duration-300 hover:bg-tan hover:text-white focus-visible:bg-tan focus-visible:text-white"
+                  className="grid h-[44px] w-[44px] place-items-center rounded-full border-[1.5px] border-tan text-tan transition-colors duration-300 hover:bg-tan hover:text-white focus-visible:bg-tan focus-visible:text-white"
                 >
                   <Icon className="h-[1.125rem] w-[1.125rem]" />
                 </a>
@@ -184,7 +184,7 @@ function Footer() {
       </div>
 
       {/* bottom bar: legal links on top, then copyright and company details; extra space on mobile so the WhatsApp button never covers the text */}
-      <div className="border-t border-cream">
+      <div className="border-t-[1.5px] border-tan/50">
         <div className="page-width-small pb-28 pt-6 md:pb-8">
           <ul className="text-small grid grid-cols-2 gap-x-6 gap-y-3 md:flex md:flex-wrap md:gap-x-8">
             {legalLinks.map((link) => (
@@ -196,7 +196,7 @@ function Footer() {
             ))}
           </ul>
 
-          <div className="mt-6 border-t border-cream pt-5 lg:px-6 lg:text-center xl:px-16">
+          <div className="mt-6 border-t-[1.5px] border-tan/50 pt-5 lg:px-6 lg:text-center xl:px-16">
             <p className="!text-xs md:!text-sm">© {currentYear} Loughton Private GP. All rights reserved.</p>
             <dl className="mt-4 grid gap-y-2 pb-2 text-[length:clamp(10px,2.85vw,13px)] text-muted lg:mt-3 lg:flex lg:items-baseline lg:justify-center lg:gap-x-4 lg:whitespace-nowrap lg:text-sm">
               {registrationDetails.map(({ label, value, href }, index) => (
