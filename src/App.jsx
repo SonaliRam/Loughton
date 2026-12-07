@@ -28,7 +28,10 @@ function App() {
         <Route path="contact" element={<Contact />} />
         <Route path="privacy-policy" element={<PrivacyPolicy />} />
         <Route path="complaints-procedure" element={<ComplaintsProcedure />} />
-        <Route path="important-information" element={<ImportantInformation />} />
+        <Route
+          path="important-information"
+          element={<ImportantInformation />}
+        />
         <Route path="cancellation-policy" element={<CancellationPolicy />} />
         <Route path="terms-and-conditions" element={<TermsConditions />} />
         <Route path="*" element={<NotFound />} />
@@ -36,5 +39,4 @@ function App() {
     </Routes>
   );
 }
-
 export default App;
