@@ -23,7 +23,7 @@ export const teamDoctors = {
       imageAlt: "Portrait of Dr Gursharan K Rai at Loughton Private GP",
       role: "GP Founder",
       tags: ["Nutrition", "Menopause care"],
-      credentials: "MBChB (University of Manchester, 2012) · MRCGP (2019) · Diploma in Nutrition (Sano, 2022) · Certificate in Menopause Care (BMS)",
+      credentials: "MBChB (University of Manchester, 2012), MRCGP (2019), Diploma in Nutrition (Sano, 2022), Certificate in Menopause Care (BMS)",
       bio: [
         "Dr Gursharan K Rai is a highly regarded GP known for her warm, reassuring presence and the exceptional level of care she provides. She trained at the renowned Royal Free Hospital, building an extensive and diverse clinical background. She currently works as an NHS GP in North London and serves as Clinical Lead for long-term conditions and immunisation within Haringey GP Federation, demonstrating her dedication to improving patient care.",
         "Alongside her core GP work, Dr Rai has completed a Diploma in Nutrition through Sano and holds the British Menopause Society Certificate in Menopause Care. This training underpins her passion for women's health, hormonal wellbeing, nutrition and lifestyle-based medicine. She is committed to preventative care, helping patients build long-term wellbeing rather than simply treating illness.",
