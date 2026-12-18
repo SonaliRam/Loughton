@@ -211,6 +211,18 @@ function Footer() {
                 </div>
               ))}
             </dl>
+            {/* agency credit, opens the Digitalise Me website in a new tab */}
+            <p className="mt-3 !text-xs text-muted md:!text-sm">
+              Designed and developed by{" "}
+              <a
+                href="https://digitaliseme.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-body underline decoration-tan underline-offset-2 hover:text-ink hover:decoration-ink"
+              >
+                Digitalise Me
+              </a>
+            </p>
           </div>
         </div>
       </div>
